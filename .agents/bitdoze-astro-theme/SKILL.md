@@ -158,6 +158,7 @@ npm run verify
 This must finish with:
 
 - `astro check`: zero errors, warnings, and hints.
+- ESLint: zero errors (`npm run lint`; accessibility rules cover `.astro` components).
 - Vitest: all tests passing.
 - Production build: successful static route generation.
 

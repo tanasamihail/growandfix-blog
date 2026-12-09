@@ -44,10 +44,18 @@ const globalCss = readFileSync(
   new URL("../src/styles/global.css", import.meta.url),
   "utf8",
 );
-const accent: Record<string, number> = {};
-for (const m of globalCss.matchAll(/--color-accent-(\d+):\s*oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+)\)/g)) {
-  accent[m[1]] = oklchLuminance(Number(m[2]) / 100, Number(m[3]), Number(m[4]));
+function parseOwnedRamp(name: string): Record<string, number> {
+  const ramp: Record<string, number> = {};
+  const pattern = new RegExp(`--color-${name}-(\\d+):\\s*oklch\\(([\\d.]+)%\\s+([\\d.]+)\\s+([\\d.]+)\\)`, "g");
+  for (const m of globalCss.matchAll(pattern)) {
+    ramp[m[1]] = oklchLuminance(Number(m[2]) / 100, Number(m[3]), Number(m[4]));
+  }
+  return ramp;
 }
+const accent = parseOwnedRamp("accent");
+const success = parseOwnedRamp("success");
+const danger = parseOwnedRamp("danger");
+const purple = parseOwnedRamp("purple");
 
 const WHITE = 1; // light body surface: bg-white
 const DARK = palette["gray-900"]; // dark body surface: dark:bg-gray-900
@@ -81,21 +89,21 @@ describe("widget contrast (WCAG 1.4.3 text >= 4.5:1, 1.4.11 UI >= 3:1)", () => {
   });
 
   it("solid button white text passes on every color in both modes", () => {
-    const bgs = [accent["600"], accent["700"], palette["green-700"], palette["red-600"], palette["purple-600"], palette["gray-600"]];
+    const bgs = [accent["600"], accent["700"], success["800"], danger["800"], purple["600"], palette["gray-600"]];
     for (const bg of bgs) {
       expect(contrastRatio(WHITE, bg)).toBeGreaterThanOrEqual(4.5);
     }
   });
 
   it("outline button text passes on light surfaces", () => {
-    const fgs = [accent["600"], palette["green-700"], palette["red-600"], palette["purple-600"], palette["gray-600"]];
+    const fgs = [accent["600"], success["800"], danger["800"], purple["600"], palette["gray-600"]];
     for (const fg of fgs) {
       expect(contrastRatio(fg, WHITE)).toBeGreaterThanOrEqual(4.5);
     }
   });
 
   it("outline button text passes on dark body and card surfaces", () => {
-    const fgs = [accent["400"], palette["green-400"], palette["red-400"], palette["purple-400"], palette["gray-400"]];
+    const fgs = [accent["400"], success["400"], danger["400"], purple["400"], palette["gray-400"]];
     for (const fg of fgs) {
       expect(contrastRatio(fg, DARK)).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(fg, DARK_CARD)).toBeGreaterThanOrEqual(4.5);
@@ -103,8 +111,8 @@ describe("widget contrast (WCAG 1.4.3 text >= 4.5:1, 1.4.11 UI >= 3:1)", () => {
   });
 
   it("outline button borders stay visible (>= 3:1) in both modes", () => {
-    const lightFgs = [accent["600"], palette["green-700"], palette["red-600"], palette["purple-600"], palette["gray-600"]];
-    const darkFgs = [accent["400"], palette["green-400"], palette["red-400"], palette["purple-400"], palette["gray-400"]];
+    const lightFgs = [accent["600"], success["800"], danger["800"], purple["600"], palette["gray-600"]];
+    const darkFgs = [accent["400"], success["400"], danger["400"], purple["400"], palette["gray-400"]];
     for (const fg of lightFgs) {
       expect(contrastRatio(fg, WHITE)).toBeGreaterThanOrEqual(3);
     }

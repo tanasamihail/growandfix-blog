@@ -105,7 +105,7 @@ const videoSchema = video ? {
   "description": video.description || description,
   "thumbnailUrl": video.thumbnailUrl || image,
   "uploadDate": video.uploadDate ? new Date(video.uploadDate).toISOString() : publishISODate,
-  "duration": video.duration || "PT0M0S",
+  "duration": video.duration || undefined,
   "contentUrl": video.src,
   "embedUrl": video.src
 } : null;
@@ -137,7 +137,7 @@ if (article && publishISODate) {
       "@type": "WebPage",
       "@id": safeUrl(canonical, Astro.site) // Use Astro.site
     },
-    "keywords": tags?.join(", ") || "",
+    ...(tags?.length ? { "keywords": tags.join(", ") } : {}),
     "articleSection": categories?.[0],
     "inLanguage": siteConfig.lang
   };
@@ -157,6 +157,30 @@ try {
   // Fallback to a simple concatenation if URL constructor fails
   canonicalURL = `${baseSiteForCanonical.replace(/\/$/, '')}/${canonical.replace(/^\//, '')}`;
 }
+
+// Absolute OG/Twitter image URL, built once for both meta blocks.
+const ogImageUrl = (() => {
+  const baseSiteForOgImage = Astro.site ? Astro.site.toString() : '';
+  try {
+    return new URL(withBase(image), baseSiteForOgImage).toString();
+  } catch (e) {
+    return `${baseSiteForOgImage.replace(/\/$/, '')}/${image.replace(/^\//, '')}`;
+  }
+})();
+
+// Only claim a type provable from the extension. Width/height are omitted:
+// the theme cannot know the raster size of user-supplied images, and the
+// previous hardcoded 1200x630 PNG claim was wrong for SVG/raster covers.
+const ogImageTypes: Record<string, string> = {
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  avif: 'image/avif',
+  svg: 'image/svg+xml',
+};
+const ogImageExt = image.split(/[?#]/)[0].split('.').pop()?.toLowerCase();
+const ogImageType = ogImageTypes[ogImageExt ?? ''] ?? null;
 ---
 
 <!-- SEO Meta Tags -->
@@ -169,18 +193,8 @@ try {
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={(() => {
-  // Astro.site should be defined.
-  const baseSiteForOgImage = Astro.site ? Astro.site.toString() : '';
-  try {
-    return new URL(withBase(image), baseSiteForOgImage).toString();
-  } catch (e) {
-    return `${baseSiteForOgImage.replace(/\/$/, '')}/${image.replace(/^\//, '')}`;
-  }
-})()} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:type" content="image/png" />
+<meta property="og:image" content={ogImageUrl} />
+{ogImageType && <meta property="og:image:type" content={ogImageType} />}
 <meta property="og:image:alt" content={title} />
 <meta property="og:site_name" content={siteConfig.title} />
 <meta property="og:locale" content={siteConfig.locale} />
@@ -202,15 +216,8 @@ try {
 <meta name="twitter:url" content={canonicalURL} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={(() => {
-  // Astro.site should be defined.
-  const baseSiteForTwitterImage = Astro.site ? Astro.site.toString() : '';
-  try {
-    return new URL(withBase(image), baseSiteForTwitterImage).toString();
-  } catch (e) {
-    return `${baseSiteForTwitterImage.replace(/\/$/, '')}/${image.replace(/^\//, '')}`;
-  }
-})()} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={title} />
 
 <!-- Robots Meta -->
 <meta name="robots" content={indexable ? "index, follow" : "noindex, follow"} />

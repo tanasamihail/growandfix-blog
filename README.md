@@ -62,7 +62,7 @@ The theme includes several reusable components:
 Work through the tasks below in order. Each step links to the reference section with the details.
 
 1. **Preview the theme.** Run `npm install && npm run dev` and open `http://localhost:4321`. Try the theme toggle, a mobile viewport, the Featured Posts grid, and the MDX widget examples in `src/content/posts/artificial-intelligence-guide.mdx`, `src/content/posts/vps-hosting-docker-and-caddy.mdx`, and `src/content/posts/developer-seo-checklist.mdx`.
-2. **Create your site.** The fastest path is GitHub's **Use this template** button; alternatively clone over HTTPS (`git clone https://github.com/bitdoze/bitdoze-astro-theme.git my-blog`). Install dependencies on Node 22.12 or newer (see [Installation](#installation)).
+2. **Create your site.** The fastest path is GitHub's **Use this template** button; alternatively clone over HTTPS (`git clone https://github.com/bitdoze/bitdoze-astro-theme.git my-blog`). Install dependencies on Node 22.23.4 or newer (see [Installation](#installation)).
 3. **Rebrand.** Update `src/config/site.ts` — identity, hero, homepage sections, footer titles, and listing/utility page copy — then `src/config/menu.json` and `src/config/social.json` (see [Configuration](#configuration)).
 4. **Create your first content.** Add a post, an author, a series, and an ordinary page (see [Creating Content](#creating-content) and [Adding New Pages](#adding-new-pages)).
 5. **Remove demo content.** Delete the demo posts, authors, and pages you do not need; empty collections render as empty lists rather than failing. The About page is a dedicated content entry at `src/content/about/index.md` — replace it rather than leaving the placeholder.
@@ -72,7 +72,7 @@ Work through the tasks below in order. Each step links to the reference section 
 
 ### Prerequisites
 
-- Node.js 22.12.0 or newer (declared in `package.json` `engines` and pinned in `.node-version`)
+- Node.js 22.23.4 or newer (declared in `package.json` `engines` and pinned in `.node-version`)
 - npm 10.8.2 or newer
 
 The theme targets **Astro 7.x**. When upgrading Astro, check [CHANGELOG.md](CHANGELOG.md) and update the official integrations together.
@@ -243,7 +243,7 @@ Build your site for production:
 npm run build
 ```
 
-The static output is written to the `dist/` directory, ready to deploy to any static hosting platform. Build and serve on Node.js 22.12.0 or newer, matching the [prerequisites](#prerequisites).
+The static output is written to the `dist/` directory, ready to deploy to any static hosting platform. Build and serve on Node.js 22.23.4 or newer, matching the [prerequisites](#prerequisites).
 
 Run the complete local verification suite:
 
@@ -251,7 +251,7 @@ Run the complete local verification suite:
 npm run verify
 ```
 
-This runs Astro type checking, unit tests, and the production build. Draft and future-dated posts are excluded from routes, search, RSS, series navigation, and homepage widgets.
+This runs Astro type checking, ESLint, unit tests, and the production build. Draft and future-dated posts are excluded from routes, search, RSS, series navigation, and homepage widgets.
 
 Three things to configure on your host before going live:
 

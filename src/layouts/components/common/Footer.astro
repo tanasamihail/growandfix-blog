@@ -69,7 +69,7 @@ const year = new Date().getFullYear();
             <li>
               <a
                 href={withBase(item.url)}
-                class="group inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-accent-600 dark:text-gray-400 dark:hover:text-accent-400"
+                class="group inline-flex items-center gap-2 py-1 text-sm text-gray-600 transition-colors hover:text-accent-600 dark:text-gray-400 dark:hover:text-accent-400"
               >
                 <span class="h-1 w-1 shrink-0 rounded-full bg-gray-300 transition-colors group-hover:bg-accent-500 dark:bg-gray-600 dark:group-hover:bg-accent-400"></span>
                 {item.name}
@@ -113,14 +113,14 @@ const year = new Date().getFullYear();
       <div class="flex items-center gap-5">
         <a
           href={withBase("/rss.xml")}
-          class="inline-flex items-center gap-1.5 transition-colors hover:text-accent-600 dark:hover:text-accent-400"
+          class="inline-flex items-center gap-1.5 py-1.5 transition-colors hover:text-accent-600 dark:hover:text-accent-400"
         >
           <Icon name="mdi:rss" class="h-4 w-4" />
           RSS
         </a>
         <a
           href="#main-content"
-          class="inline-flex items-center gap-1.5 transition-colors hover:text-accent-600 dark:hover:text-accent-400"
+          class="inline-flex items-center gap-1.5 py-1.5 transition-colors hover:text-accent-600 dark:hover:text-accent-400"
         >
           <Icon name="mdi:arrow-up" class="h-4 w-4" />
           Back to top

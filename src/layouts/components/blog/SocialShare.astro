@@ -70,7 +70,10 @@ const platforms = [
       textarea.select();
       let copied = false;
       try {
-        copied = document.execCommand("copy");
+        // execCommand is deprecated upstream; this structural type keeps the
+        // insecure-context fallback without referencing the deprecated signature.
+        const doc = document as unknown as { execCommand(commandId: string): boolean };
+        copied = doc.execCommand("copy");
       } catch {
         copied = false;
       }

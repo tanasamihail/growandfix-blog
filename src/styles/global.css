@@ -88,6 +88,15 @@
   --color-info-800: oklch(42.4% 0.199 265.638);
   --color-info-900: oklch(37.9% 0.146 265.522);
 
+  /* Purple ramp for the Button widget's purple variant: only the shades
+     the widget uses, owned here so templates stay off Tailwind's default
+     palette. Values are Tailwind purple's oklch steps. */
+  --color-purple-50: oklch(97.7% 0.014 308.299);
+  --color-purple-400: oklch(71.4% 0.203 305.504);
+  --color-purple-600: oklch(55.8% 0.288 302.321);
+  --color-purple-700: oklch(49.6% 0.265 301.924);
+  --color-purple-900: oklch(38.1% 0.176 304.987);
+
   /* Fonts. Body copy stays on the system stack for speed and neutrality;
      headings carry the brand voice through the self-hosted display face
      (imported in Layout.astro). */
@@ -98,8 +107,11 @@
 }
 
 /* Base styles */
-html {
-  scroll-behavior: smooth;
+/* Smooth anchor scrolling only when reduced motion is not requested */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Anchor targets clear the sticky header */
@@ -221,6 +233,18 @@ body {
 .prose pre {
   border: 1px solid theme(colors.gray.700);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Dual Shiki themes: light colors are inline styles; the dark vars ride
+   along as --shiki-dark* custom properties, so dark overrides need
+   !important to beat the inline styles. Keyed off .dark like everything else. */
+.dark .astro-code {
+  background-color: var(--shiki-dark-bg) !important;
+  color: var(--shiki-dark) !important;
+}
+
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
 }
 
 /* Inline code as quiet chips */

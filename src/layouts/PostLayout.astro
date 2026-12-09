@@ -247,7 +247,10 @@ const hasSeries = Boolean(series);
           textarea.focus();
           textarea.select();
           textarea.setSelectionRange(0, text.length);
-          const ok = document.execCommand("copy");
+          // execCommand is deprecated upstream; this structural type keeps the
+          // insecure-context fallback without referencing the deprecated signature.
+          const doc = document as unknown as { execCommand(commandId: string): boolean };
+          const ok = doc.execCommand("copy");
           document.body.removeChild(textarea);
           return ok;
         } catch {

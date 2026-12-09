@@ -4,6 +4,35 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2026-12-09
+
+Dependency, tooling, and polish update. No content, routing, or component API contracts change.
+
+### Added
+
+- ESLint gate (`eslint`, `eslint-plugin-astro`, `eslint-plugin-jsx-a11y-x`, `typescript-eslint`) via `npm run lint`, included in `npm run verify` and CI. Accessibility rules (labels, ARIA state, keyboard handlers) cover `.astro` components, matching the production bitdoze.com lint setup.
+- Explicit `@types/node` dev dependency. Node types were previously available only transitively through Astro.
+- `theme-color` meta tags (light and dark) and a preload of the Latin Bricolage Grotesque variable font in `Layout.astro`, so the display face is ready at first paint instead of swapping in late.
+- Smooth anchor scrolling now respects `prefers-reduced-motion`.
+
+### Changed
+
+- Updated all packages to their latest releases: Astro 7.4.14, `@astrojs/mdx` 8.1.6, `@astrojs/rss` 4.0.20, `@astrojs/sitemap` 3.7.7, `@astrojs/check` 0.9.12, Tailwind CSS 4.3.5 (via `@tailwindcss/vite` and `tailwindcss`), Vite 8.4.2, and Vitest 5.1.2. Astro 7.4 uses the Satteri markdown processor by default, so no explicit processor configuration is needed.
+- Node.js floor raised to 22.23.4 or newer, because Astro 7.4 requires it. `.node-version` now pins Node 24.23.0, and `packageManager` pins npm 11.21.3.
+- `astro.config.mjs` now sets `trailingSlash: 'always'` (all generated URLs already ended in a slash) and `scopedStyleStrategy: 'class'`.
+- CI actions updated: `actions/checkout` v7 and `actions/setup-node` v7, plus a lint step.
+- Social image metadata is now truthful: `SEO.astro` derives `og:image:type` from the image extension and no longer claims a hardcoded 1200x630 PNG size for every cover (demo covers are SVG). Width/height tags are omitted rather than guessed, `twitter:image:alt` was added, and empty `keywords`/`duration` values are omitted from JSON-LD instead of being emitted as `""`/`PT0M0S`.
+- Code blocks use dual Shiki themes (`github-light` / `github-dark-dimmed`) that follow the `.dark` class, plus language aliases for fences Shiki does not name (`caddy`, `env`, `tmux`, `cron`, `fstab`, `gitignore`, `tcsh`), matching the production bitdoze.com setup.
+- Sitemap entries for posts now carry `<lastmod>` from `updatedDate` (falling back to `date`), wired through the sitemap `serialize` hook from a frontmatter scan in `src/utils/lastmod.ts` that mirrors the posts loader's slug derivation. Listing and standalone pages omit `<lastmod>` as before.
+- Footer text links (Explore column, RSS, Back to top) now have 28 to 32px tall tap targets instead of 20px text-line height, meeting WCAG 2.2 target-size minimums on touch screens.
+- Button widget `green`/`red` variants now use the owned `success-*`/`danger-*` tokens instead of Tailwind's default green/red shades, and `purple` is backed by an owned five-shade ramp in `global.css`. Templates no longer reference default-palette brand colors; the contrast test now reads the owned ramps.
+
+### Notes
+
+- TypeScript stays on the 6.x line. `@astrojs/check` 0.9.12 declares support for TypeScript `^5.0.0 || ^6.0.0`, so TypeScript 7 cannot be used with `astro check` yet.
+- `@astrojs/astro2tsx` is pinned to 0.1.5 via `overrides`. Version 0.1.6, which `@astrojs/language-server` 2.17.3 resolves, exposes `convertToTsx` as undefined at require time and breaks `astro check`. Remove the pin once `@astrojs/check` ships a language server that matches it.
+- `@tailwindcss/typography` 0.5.20 pins `postcss-selector-parser` 6.0.10, which has a known quadratic-complexity issue. A scoped `overrides` entry lifts only that subtree to `^6.1.5`; the full audit (`npm audit`) now reports zero vulnerabilities. Remove it when typography ships a release with the fix.
+
 ## [1.4.0] - 2026-09-10
 
 A customization release: theme copy and content controls now live in one place. Rendering and content contracts are unchanged.
