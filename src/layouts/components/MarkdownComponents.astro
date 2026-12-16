@@ -15,6 +15,7 @@ import Tab from './widgets/Tab.astro';
 import Tabs from './widgets/Tabs.astro';
 import YouTubeEmbed from './widgets/YouTubeEmbed.astro';
 import SeriesWidget from './widgets/SeriesWidget.astro';
+import AmazonProduct from './widgets/AmazonProduct.astro';
 
 /** Collapsible section. Items sharing a `group` behave exclusively: opening one closes the others. */
 export interface AccordionProps {
@@ -80,9 +81,26 @@ export interface SeriesWidgetProps {
     seriesPosition: number;
 }
 
+/**
+ * Amazon product card. `productLink` is a direct Amazon URL (no redirect
+ * pages); the widget enforces the `growandfix20-20` Associates tag.
+ */
+export interface AmazonProductProps {
+    productName: string;
+    productDescription: string;
+    productFeatures: string[];
+    productLink: string;
+    productImage: string;
+    productRating: number;
+    importantConsiderations?: string[];
+    pros?: string[];
+    cons?: string[];
+    recommendedBadge?: string;
+}
+
 // Export all components to make them available in MDX
 /* eslint-disable-next-line astro/no-exports-from-components -- intentional MDX widget barrel, see header above */
-export { Accordion, Button, ListCheck, Notice, Tab, Tabs, YouTubeEmbed, SeriesWidget };
+export { Accordion, Button, ListCheck, Notice, Tab, Tabs, YouTubeEmbed, SeriesWidget, AmazonProduct };
 ---
 
 <!-- This component doesn't render anything, it's just for exporting components -->
