@@ -17,41 +17,40 @@
 
 /* Theme configuration */
 @theme {
-  /* Primary color scale */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
-  --color-primary-950: #172554;
+  /* Primary color scale — GrowAndFix green, kept in step with accent. */
+  --color-primary-50: oklch(97.29% 0.0152 145.46);
+  --color-primary-100: oklch(93.52% 0.033 146.7);
+  --color-primary-200: oklch(87.15% 0.0599 146.53);
+  --color-primary-300: oklch(78.41% 0.0984 146.23);
+  --color-primary-400: oklch(67.99% 0.1359 145.41);
+  --color-primary-500: oklch(59.44% 0.1433 144.94);
+  --color-primary-600: oklch(52.38% 0.1342 143.98);
+  --color-primary-700: oklch(45.15% 0.1112 144.28);
+  --color-primary-800: oklch(38.98% 0.0904 143.98);
+  --color-primary-900: oklch(34.52% 0.0741 144.28);
+  --color-primary-950: oklch(23.96% 0.0482 144.81);
 
-  /* Semantic accent scale, anchored on the logo's azure (#009cef), not on a
-     Tailwind default. `accent-500` is the logo hue; steps are tuned so every
-     rendered pair passes WCAG AA:
-       - accent-600 as link/button text on white: 4.8:1
-       - white on accent-600 solid buttons: 4.8:1
-       - accent-400 as dark-mode link text: 6.7:1 on gray-900, 5.5:1 on gray-800
-       - accent-700 on accent-100 chips: 5.7:1
-       - accent-300 on accent-900 dark chips: 6.3:1
+  /* Semantic accent scale, anchored on the GrowAndFix green (#2f7d32).
+     `accent-600` is the logo hue and the link/button color; measured pairs:
+       - accent-600 as link/button text on white: 5.1:1
+       - white on accent-600 solid buttons: 5.1:1
+       - accent-400 as dark-mode link text: 6.2:1 on gray-900
+       - accent-700 on accent-100 chips: 5.9:1
+       - accent-300 on accent-900 dark chips: 5.9:1
      Brand/interactive color goes through `accent-*`; neutral grays
      intentionally stay literal (`gray-*`) because they encode surface/text
      hierarchy rather than brand identity. */
-  --color-accent-50: oklch(97.7% 0.013 236.62);
-  --color-accent-100: oklch(95.1% 0.026 236.824);
-  --color-accent-200: oklch(90.1% 0.058 230.902);
-  --color-accent-300: oklch(82.8% 0.111 230.318);
-  --color-accent-400: oklch(69.13% 0.155 235);
-  --color-accent-500: oklch(65.5% 0.175 238);
-  --color-accent-600: oklch(53.74% 0.215 245);
-  --color-accent-700: oklch(46.87% 0.195 246);
-  --color-accent-800: oklch(41.82% 0.165 247);
-  --color-accent-900: oklch(36.13% 0.135 247);
-  --color-accent-950: oklch(31.1% 0.095 248);
+  --color-accent-50: oklch(97.29% 0.0152 145.46);
+  --color-accent-100: oklch(93.52% 0.033 146.7);
+  --color-accent-200: oklch(87.15% 0.0599 146.53);
+  --color-accent-300: oklch(78.41% 0.0984 146.23);
+  --color-accent-400: oklch(67.99% 0.1359 145.41);
+  --color-accent-500: oklch(59.44% 0.1433 144.94);
+  --color-accent-600: oklch(52.38% 0.1342 143.98);
+  --color-accent-700: oklch(45.15% 0.1112 144.28);
+  --color-accent-800: oklch(38.98% 0.0904 143.98);
+  --color-accent-900: oklch(34.52% 0.0741 144.28);
+  --color-accent-950: oklch(23.96% 0.0482 144.81);
 
   /* Page surfaces. `bg-surface` adapts to dark mode via the .dark override
      below; `surface-dark` pins the dark value explicitly. Values match the

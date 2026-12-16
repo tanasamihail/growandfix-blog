@@ -25,7 +25,7 @@ const postLastmodByPath = readPostLastmodMap(
 // https://astro.build/config
 export default defineConfig({
   // Set the site URL for production
-  site: process.env.SITE_URL || 'https://www.bitdoze.com',
+  site: process.env.SITE_URL || 'https://growandfix.com',
   base: process.env.BASE_PATH || '/',
   // Every internal URL the theme generates already ends in a slash;
   // stating it keeps routes, links, and generated files in agreement.

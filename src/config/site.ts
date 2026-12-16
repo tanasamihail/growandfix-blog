@@ -1,4 +1,5 @@
-import logo from "@assets/favicons/bitdoze_logo_better.svg";
+import logo from "@assets/favicons/growandfix-logo.png";
+import logoDark from "@assets/favicons/growandfix-logo-dark.png";
 
 /**
  * Central site configuration — the single place for identity, homepage copy,
@@ -15,17 +16,18 @@ export const siteConfig = {
   // ---------------------------------------------------------------------------
   lang: "en",
   locale: "en_US",
-  title: "Bit Doze Astro Blog Theme",
-  brandName: "Bit Doze",
+  title: "GrowAndFix",
+  brandName: "GrowAndFix",
   logo,
+  logoDark,
   logoWidth: 160,
-  logoHeight: 40,
-  logoText: "Bit Doze Astro Blog Theme",
-  author: "Dragos Balota",
-  description: "A modern, responsive blog theme for Astro with support for tags, categories, and series.",
+  logoHeight: 50,
+  logoText: "GrowAndFix",
+  author: "Misho (Mihail)",
+  description: "Practical home, garden, DIY and smart home guides, tested in a real house and a real garden.",
   /** Paragraph under the hero headline and in the empty-blog hero. */
-  heroDescription: "Join the community to learn more about VPS hosting, blogging, and modern content management.",
-  footerDescription: "Practical resources and tutorials for web developers and technology enthusiasts.",
+  heroDescription: "Honest reviews and step-by-step guides for smart home gear, garden tools and DIY projects — every pick used in a real home and garden first.",
+  footerDescription: "Practical home, garden, DIY and smart home guides, tested in a real house and a real garden.",
   ogImage: "/images/og-image.png",
   postsPerPage: 11,
 
@@ -34,18 +36,18 @@ export const siteConfig = {
   // ---------------------------------------------------------------------------
   hero: {
     /** Headline is split so the accent phrase can be highlighted in the brand color. */
-    title: "Modern web guides that",
-    titleAccent: "actually ship",
+    title: "Practical home and garden gear",
+    titleAccent: "actually tested",
     /** Primary call to action; href is root-relative and base-aware at render time. */
-    primaryCta: { label: "Browse articles", href: "/blog/" },
+    primaryCta: { label: "Browse all guides", href: "/blog/" },
     /** Secondary in-page jump; only rendered when a Learning Paths section exists. */
-    secondaryCta: { label: "Find your path", href: "#learning-paths" },
+    secondaryCta: { label: "Find your topic", href: "#learning-paths" },
     /** Labels for the proof counts; `author` is used when the count is 1. */
     statsLabels: {
-      guides: "practical guides",
+      guides: "tested guides",
       topics: "topics to explore",
-      author: "author writing",
-      authors: "authors writing",
+      author: "author testing gear",
+      authors: "authors testing gear",
     },
   },
 
@@ -60,29 +62,29 @@ export const siteConfig = {
     /** Editor's picks from posts flagged `featured: true`. */
     featured: {
       limit: 3,
-      title: "Featured Posts",
-      description: "Hand-picked guides worth starting with.",
+      title: "Editor's picks",
+      description: "The guides worth starting with.",
     },
 
     /** Newest posts that are not in the hero, featured grid, or a series. */
     latest: {
       limit: 6,
-      title: "Latest Articles",
-      actionLabel: "View all posts",
+      title: "Latest guides",
+      actionLabel: "View all guides",
     },
 
     /** Series in position order plus the largest categories. */
     learningPaths: {
-      title: "Learning paths",
-      description: "Follow a series end to end, or go deep on one topic.",
+      title: "Browse by topic",
+      description: "Go deep on one room, one tool, or one part of the garden.",
       actionLabel: "Browse series",
     },
 
     /** Tag-driven topic columns; labels are matched case-insensitively. */
     popularTopics: {
-      title: "Popular Topics",
+      title: "Popular topics",
       description: "Browse posts by topic",
-      tags: ["Astro", "VPS", "Blogging"],
+      tags: ["Home Assistant", "Robot Mowers", "Air Purifiers"],
       postsPerTag: 4,
     },
 
@@ -94,19 +96,19 @@ export const siteConfig = {
         {
           href: "/categories/",
           title: "Categories",
-          description: "Browse posts by topic",
+          description: "Smart home, garden, DIY and tools",
           icon: "mdi:folder-multiple-outline",
         },
         {
           href: "/authors/",
           title: "Authors",
-          description: "Meet our content creators",
+          description: "The person testing the gear",
           icon: "mdi:account-group-outline",
         },
         {
           href: "/tags/",
           title: "Tags",
-          description: "Find content by specific topics",
+          description: "Products, protocols and problems",
           icon: "mdi:tag-outline",
         },
       ],
@@ -128,9 +130,9 @@ export const siteConfig = {
   // ---------------------------------------------------------------------------
   pages: {
     blog: {
-      title: "Blog",
-      description: "Explore our latest articles, tutorials, and insights",
-      subline: "Explore our latest articles, tutorials, and insights",
+      title: "Guides",
+      description: "Every GrowAndFix guide: smart home, garden, DIY and tools, tested at home first.",
+      subline: "Honest reviews and step-by-step guides, tested in a real house and a real garden.",
     },
     categories: {
       title: "Categories",
@@ -153,15 +155,15 @@ export const siteConfig = {
       subline: "Browse our collection of multi-part article series on various topics",
     },
     contact: {
-      title: "Contact Us",
-      description: "Get in touch with us",
-      subline: "Get in touch with us",
+      title: "Contact",
+      description: "Questions, corrections, or a product you think we should test? Email GrowAndFix.",
+      subline: "I read everything and answer as fast as the garden allows.",
     },
     search: {
       title: "Search",
-      description: "Search articles and tutorials",
-      placeholder: "Search for articles...",
-      label: "Search articles",
+      description: "Search GrowAndFix guides and reviews",
+      placeholder: "Search guides, reviews, products...",
+      label: "Search guides",
       noResults: "No results found. Try a different search term.",
     },
     notFound: {

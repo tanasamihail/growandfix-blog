@@ -28,7 +28,18 @@ const isCurrent = (url: string) =>
           alt={siteConfig.logoText}
           width={siteConfig.logoWidth}
           height={siteConfig.logoHeight}
+          densities={[1, 2, 3]}
           loading="eager"
+          class="dark:hidden"
+        />
+        <Image
+          src={siteConfig.logoDark}
+          alt={siteConfig.logoText}
+          width={siteConfig.logoWidth}
+          height={siteConfig.logoHeight}
+          densities={[1, 2, 3]}
+          loading="eager"
+          class="hidden dark:block"
         />
       </a>
 

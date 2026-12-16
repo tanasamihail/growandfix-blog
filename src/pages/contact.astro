@@ -20,7 +20,7 @@ const hasContactInfo = Boolean(address || email || phone);
     <div class="w-full">
       <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-10 text-center">{title}</h1>
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
-        <div class="md:col-span-4">
+        <div class={formConfigured ? "md:col-span-4" : "md:col-span-12"}>
           <p class="mb-8 text-2xl font-bold text-gray-900 dark:text-white">Contact Info</p>
           {hasContactInfo ? (
             <ul class="flex flex-col space-y-8">
@@ -59,6 +59,7 @@ const hasContactInfo = Boolean(address || email || phone);
             </p>
           )}
         </div>
+        {formConfigured && (
         <div class="md:col-span-8">
           <form
             class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md"
@@ -131,6 +132,28 @@ const hasContactInfo = Boolean(address || email || phone);
             </div>
           </form>
         </div>
+        )}
+
+        {!formConfigured && email && (
+          <div class="md:col-span-12">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+              <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Email me</h2>
+              <p class="mb-5 text-gray-700 dark:text-gray-300">
+                Questions, corrections, or a product you think we should test? I read everything and answer as fast as the garden allows.
+              </p>
+              <p class="mb-6 text-gray-700 dark:text-gray-300">
+                The best ideas for new guides usually come straight from readers' inboxes. I usually reply within 2-3 working days.
+              </p>
+              <a
+                href={`mailto:${email}`}
+                class="inline-flex items-center px-6 py-3 bg-accent-600 hover:bg-accent-700 text-white rounded-md transition-colors duration-300 font-medium"
+              >
+                <Icon name="mdi:email-outline" class="mr-2 text-xl" />
+                {email}
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   </section>

@@ -5,42 +5,40 @@
       "url": "/"
     },
     {
-      "name": "About",
-      "url": "/about/"
+      "name": "Guides",
+      "url": "/blog/"
     },
     {
-      "name": "Series",
-      "url": "/series/"
-    },
-
-    {
-      "name": "Pages",
+      "name": "Topics",
       "url": "",
       "hasChildren": true,
       "children": [
         {
-          "name": "Authors",
-          "url": "/authors/"
+          "name": "Smart Home",
+          "url": "/categories/smart-home/"
         },
         {
-          "name": "Categories",
-          "url": "/categories/"
+          "name": "Home & DIY",
+          "url": "/categories/home-and-diy/"
         },
         {
-          "name": "Tags",
-          "url": "/tags/"
+          "name": "Garden & Yard",
+          "url": "/categories/garden-and-yard/"
         },
         {
-          "name": "About",
-          "url": "/about/"
+          "name": "Tools & Gear",
+          "url": "/categories/tools-and-gear/"
         },
         {
-          "name": "Privacy Policy",
-          "url": "/privacy/"
+          "name": "News",
+          "url": "/categories/news/"
         }
       ]
     },
-
+    {
+      "name": "About",
+      "url": "/about/"
+    },
     {
       "name": "Contact",
       "url": "/contact/"
@@ -57,7 +55,19 @@
     },
     {
       "name": "Privacy Policy",
-      "url": "/privacy/"
+      "url": "/privacy-policy/"
+    },
+    {
+      "name": "Affiliate Disclosure",
+      "url": "/affiliate-disclosure/"
+    },
+    {
+      "name": "Editorial Policy",
+      "url": "/editorial-policy/"
+    },
+    {
+      "name": "Terms of Use",
+      "url": "/terms-of-use/"
     }
   ]
 }

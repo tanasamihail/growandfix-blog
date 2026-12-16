@@ -1,0 +1,263 @@
+# GrowAndFix migration guide (WordPress → Astro on Cloudflare Pages)
+
+This repo is the GrowAndFix site, rebuilt on the
+[Bitdoze Astro theme](https://github.com/bitdoze/bitdoze-astro-theme) (Astro 7 +
+Tailwind 4). It is a static site: no database, no PHP, no monthly bill.
+
+```
+growandfix.com  ->  GitHub (this repo)  ->  Cloudflare Pages  ->  dist/
+```
+
+Every `git push` to `main` triggers a build. Every other branch becomes a free
+preview deployment with its own URL.
+
+---
+
+## 1. What is already configured
+
+| File | What it controls | Current value |
+| --- | --- | --- |
+| `src/config/site.ts` | site identity, hero copy, homepage sections, page headings | GrowAndFix |
+| `src/config/menu.json` | header + footer navigation | Home, Guides, Topics ▾, About, Contact |
+| `src/config/social.json` | public social profiles | website only |
+| `src/config/config.json` | contact email + form endpoint | `contact@growandfix.com`, form disabled |
+| `src/styles/global.css` | brand palette | GrowAndFix green `#2f7d32` |
+| `src/content/posts/` | guides and reviews | **waiting for import** |
+| `src/content/pages/` | legal pages | **waiting for import** |
+| `src/content/authors/misho.md` | author profile | Misho (Mihail) |
+| `public/_redirects` | WordPress → Astro 301 map | see section 4 |
+| `astro.config.mjs` | `site` fallback | `https://growandfix.com` |
+
+Brand assets: `src/assets/favicons/growandfix-logo.png` (light) and
+`growandfix-logo-dark.png` (dark-mode variant), plus `public/favicon.svg`,
+`public/favicon.ico`, `public/images/og-image.png`, and
+`public/images/authors/misho.jpg`.
+
+---
+
+## 2. Content
+
+The 12 published posts and 4 legal pages were imported from the live
+WordPress site with the bundled importer:
+
+```bash
+node scripts/import-wordpress.mjs --scrape
+```
+
+If you later get the official WordPress export (Tools → Export → All content),
+you can re-import from that instead, which is slightly cleaner because it uses
+WordPress's own HTML rather than the rendered pages:
+
+```bash
+node scripts/import-wordpress.mjs path/to/growandfix.WordPress.xml --dry-run
+node scripts/import-wordpress.mjs path/to/growandfix.WordPress.xml
+```
+
+Both modes write:
+
+- One Markdown file per post in `src/content/posts/`.
+- `slug:` set to the **original WordPress path** (for example
+  `garden-yard/anthbot-m9-review`), so `/garden-yard/anthbot-m9-review/` keeps
+  working with no redirect at all.
+- Images downloaded into `src/assets/images/imported/`, referenced with local,
+  build-optimised paths.
+- The Yoast meta description as `description`, falling back to the excerpt,
+  then to the first paragraph.
+- GFM tables, captions and video iframes preserved.
+- Absolute `https://growandfix.com/...` links rewritten to root-relative, so
+  they work on `*.pages.dev` before the DNS cutover.
+- Affiliate links (including the Amazon `tag=growandfix20-20` parameter) left
+  untouched.
+
+Pages whose route the theme owns (`contact`, `about`, `guides`, …) are skipped
+on purpose.
+
+The importer skips any post whose file already exists. Delete the file first if
+you want it regenerated.
+
+After importing, always run:
+
+```bash
+npm run verify
+```
+
+### Still to personalise
+
+- `src/config/social.json` — only the website is set. Add YouTube, Instagram,
+  Facebook or X if you want them in the header and footer.
+- `src/config/config.json` — contact form is intentionally disabled. Point
+  `contact_form_action` at a form endpoint (for example a Cloudflare Worker or
+  Formspree) to switch the form back on.
+
+---
+
+## 3. Local development
+
+```bash
+npm install        # once
+npm run dev        # http://localhost:4321
+npm run build      # production build into dist/
+npm run preview    # serve dist/ locally
+npm run verify     # astro check + eslint + tests + build
+```
+
+Node must be **22.12.0 or newer** (`.node-version` pins 24.23.0).
+
+---
+
+## 4. URL preservation
+
+Post URLs are preserved exactly through the `slug` frontmatter. The following
+routes changed shape and are handled by `public/_redirects` (301, permanent):
+
+| Old WordPress URL | New URL |
+| --- | --- |
+| `/category/smart-home/` | `/categories/smart-home/` |
+| `/category/home-diy/` | `/categories/home-and-diy/` |
+| `/category/garden-yard/` | `/categories/garden-and-yard/` |
+| `/category/tools-gear/` | `/categories/tools-and-gear/` |
+| `/category/news/` | `/categories/news/` |
+| `/tag/<slug>/` | `/tags/<slug>/` |
+| `/author/<slug>/` | `/authors/<slug>/` |
+| `/guides/` | `/blog/` |
+| `/feed/` | `/rss.xml` |
+| `/sitemap.xml` | `/sitemap-index.xml` |
+| `/wp-admin/*`, `/wp-login.php` | `/` |
+
+After going live, spot-check with:
+
+```bash
+curl -I https://growandfix.com/category/garden-yard/
+curl -I https://growandfix.com/garden-yard/anthbot-m9-review/
+```
+
+You want `301` for the first and `200` for the second.
+
+---
+
+## 5. Deploy to Cloudflare Pages
+
+1. GitHub: create an empty repo named **`growandfix-blog`** (no README, no
+   `.gitignore`).
+2. Push this repo (see section 6).
+3. Cloudflare dashboard → **Workers & Pages** → **Create application** →
+   **Pages** → **Connect to Git**.
+4. Pick the repo. Settings:
+
+   | Setting | Value |
+   | --- | --- |
+   | Project name | `growandfix` |
+   | Production branch | `main` |
+   | Framework preset | `Astro` |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+   | Node version | automatic from `.node-version` (24) |
+
+5. **Environment variables** (Production *and* Preview):
+
+   ```
+   SITE_URL = https://growandfix.com
+   NODE_VERSION = 24
+   ```
+
+   `SITE_URL` is what makes canonical URLs, Open Graph tags, the RSS feed and
+   the sitemap point at your domain instead of `*.pages.dev`.
+
+6. **Save and Deploy.** You get `https://growandfix.pages.dev`.
+
+Do not switch a Git-connected project to Direct Upload later; Cloudflare does
+not allow it.
+
+---
+
+## 6. Push the repo to GitHub
+
+The clone still points at the theme repo. Replace `YOUR-USER` with your GitHub
+username:
+
+```bash
+git remote rename origin upstream
+git remote add origin https://github.com/YOUR-USER/growandfix-blog.git
+git branch -M main
+git push -u origin main
+```
+
+Keeping `upstream` means you can pull theme improvements later:
+
+```bash
+git fetch upstream
+git merge upstream/main
+```
+
+Read `CHANGELOG.md` before merging — config keys sometimes move between theme
+versions.
+
+---
+
+## 7. Custom domain and DNS cutover
+
+The domain currently resolves to the old host (`web-host.ro`). Do the cutover
+only after the `pages.dev` build passes the checklist in section 8.
+
+1. Cloudflare dashboard → **Add a site** → `growandfix.com` → Free plan.
+2. Cloudflare shows two nameservers. At your domain registrar (or in the
+   web-host.ro panel), replace `ns1.web-host.ro` / `ns2.web-host.ro` with the
+   Cloudflare pair. Propagation is usually under an hour.
+3. In **Workers & Pages → growandfix → Custom domains**, add
+   `growandfix.com` and `www.growandfix.com`. Cloudflare creates the DNS records
+   and issues the certificate automatically.
+4. Decide on the canonical host. Recommended: redirect `www` → apex (or the
+   reverse) with a Cloudflare Redirect Rule, then confirm the non-canonical host
+   301s.
+
+Keep the old WordPress hosting active for at least 2–4 weeks after cutover.
+Once the new site is verified, take a final export and then cancel the plan.
+
+---
+
+## 8. Launch checklist
+
+- [ ] `npm run verify` passes locally
+- [ ] Cloudflare build is green
+- [ ] Homepage, one post, one category page render on `*.pages.dev`
+- [ ] Search returns results (`/search/`)
+- [ ] `/rss.xml` and `/sitemap-index.xml` load
+- [ ] A bogus URL shows the themed 404
+- [ ] Redirects return 301 (section 4)
+- [ ] Canonical tag contains `growandfix.com`, not `pages.dev`
+- [ ] After DNS cutover: submit `https://growandfix.com/sitemap-index.xml` in
+      Google Search Console
+- [ ] Request re-indexing for the top 5 posts
+- [ ] Keep monitoring the old WordPress host for traffic until it dies down
+
+---
+
+## 9. Writing a new post
+
+Add a Markdown file in `src/content/posts/`:
+
+```yaml
+---
+title: "Visible article title"
+description: "One or two sentences, used for meta description and cards."
+date: 2026-12-16
+image: "../../assets/images/imported/some-image.jpg"
+imageAlt: "Describe the image"
+authors: ["misho"]
+categories: ["Smart Home"]
+tags: ["Home Assistant"]
+featured: true
+---
+
+Body in Markdown.
+```
+
+`featured: true` puts a post in the homepage "Editor's picks" grid (max three).
+Omit fields you do not need rather than leaving them empty. Then:
+
+```bash
+npm run verify
+git add .
+git commit -m "Add <post title>"
+git push
+```

@@ -1,0 +1,46 @@
+# Cloudflare Pages redirects for the WordPress -> Astro migration.
+# Format: <from> <to> [status]
+# Rules are evaluated top to bottom, first match wins.
+
+# --- Category archives: WordPress /category/<slug>/ -> Astro /categories/<slug>/
+/category/home-diy/* /categories/home-and-diy/:splat 301
+/category/home-diy /categories/home-and-diy/ 301
+/category/garden-yard/* /categories/garden-and-yard/:splat 301
+/category/garden-yard /categories/garden-and-yard/ 301
+/category/tools-gear/* /categories/tools-and-gear/:splat 301
+/category/tools-gear /categories/tools-and-gear/ 301
+/category/smart-home/* /categories/smart-home/:splat 301
+/category/smart-home /categories/smart-home/ 301
+/category/news/* /categories/news/:splat 301
+/category/news /categories/news/ 301
+/category/* /categories/:splat 301
+/category /categories/ 301
+
+# --- Tag archives: WordPress /tag/<slug>/ -> Astro /tags/<slug>/
+/tag/* /tags/:splat 301
+/tag /tags/ 301
+
+# --- Author archives
+/author/* /authors/:splat 301
+/author /authors/ 301
+
+# --- The "all guides" hub now lives at /blog/
+/guides/ /blog/ 301
+/guides /blog/ 301
+
+# --- Feeds and sitemaps
+/feed/ /rss.xml 301
+/feed /rss.xml 301
+/comments/feed/ /rss.xml 301
+/sitemap.xml /sitemap-index.xml 301
+/sitemap_index.xml /sitemap-index.xml 301
+
+# --- WordPress admin surface: send old links home
+/wp-admin/* / 301
+/wp-login.php / 301
+/wp-json/* / 404 404
+/xmlrpc.php / 404 404
+
+# --- Theme assets that no longer exist
+/wp-content/themes/* / 404 404
+/wp-includes/* / 404 404

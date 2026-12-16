@@ -10,6 +10,7 @@ import SeriesNav from '@layouts/components/widgets/SeriesNav.astro';
 import ReadingProgress from '@layouts/components/blog/ReadingProgress.astro';
 import Breadcrumb from '@layouts/components/common/Breadcrumb.astro';
 import { entryIdToSlug, getPostSlug, slugify, taxonomySlug, withBase } from '@utils/slug';
+import { siteConfig } from '@config/site';
 import { getPublishedAuthors } from '@utils/content';
 import { resolveAuthor, warnUnknownAuthor } from '@utils/authors';
 import { getReadingTime } from '@utils/readingTime';
@@ -47,7 +48,7 @@ const showUpdated = Boolean(updatedDate && date && updatedDate.toDateString() !=
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
-  { name: 'Blog', url: '/blog/' },
+  { name: siteConfig.pages.blog.title, url: '/blog/' },
   ...(categories?.length ? [{ name: categories[0], url: `/categories/${taxonomySlug(categories[0])}/` }] : []),
   { name: title, url: pageURL }
 ];

@@ -31,6 +31,16 @@ const year = new Date().getFullYear();
           alt={siteConfig.logoText}
           width={siteConfig.logoWidth}
           height={siteConfig.logoHeight}
+          densities={[1, 2, 3]}
+          class="dark:hidden"
+        />
+        <Image
+          src={siteConfig.logoDark}
+          alt={siteConfig.logoText}
+          width={siteConfig.logoWidth}
+          height={siteConfig.logoHeight}
+          densities={[1, 2, 3]}
+          class="hidden dark:block"
         />
         <p class="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
           {siteConfig.footerDescription}
