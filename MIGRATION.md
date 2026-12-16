@@ -350,3 +350,35 @@ git add .
 git commit -m "Add <post title>"
 git push
 ```
+
+## 10. Scheduled publishing
+
+GrowAndFix publishes at a cadence of one post every two days, with a cap of
+five to six posts a week. Weekly news digests count toward the cap.
+
+Future-dated posts stay off the live site. `getPublishedPosts()` in
+`src/utils/publication.ts` only returns posts whose `date` is on or before the
+build time, so a post dated next week is skipped by `/blog/`, the sitemap and
+the RSS feed until a build runs on or after that date.
+
+To schedule a post:
+
+1. Write the MDX file in `src/content/posts/` as usual.
+2. Set `date:` to the UTC date it should go live (for example `2026-12-18`).
+3. Leave `draft` out or set it to `false`.
+4. Commit and push. The post stays hidden until its date.
+
+The `Publish scheduled posts` workflow (`.github/workflows/publish-scheduled.yml`)
+runs every day at 06:07 UTC. It runs `scripts/publish-due-posts.mjs`, which
+scans the post frontmatter for non-draft posts dated that UTC day. When one or
+more posts are due, the workflow pushes an empty commit to `main` with the
+message `Publish scheduled posts for YYYY-MM-DD`. The push starts a Cloudflare
+Workers Build, and the build includes every post whose date has arrived.
+
+To publish or catch up manually, open **Actions -> Publish scheduled posts ->
+Run workflow** and enter the UTC date in `YYYY-MM-DD` format. Re-running for a
+date with no due posts does nothing.
+
+If a scheduled run is missed, run the workflow manually for the missed date, or
+let the next run push. Cloudflare builds use the current time, so any post whose
+date has passed goes live on the next successful build.

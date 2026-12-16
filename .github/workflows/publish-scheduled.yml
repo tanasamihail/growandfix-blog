@@ -1,0 +1,47 @@
+name: Publish scheduled posts
+
+on:
+    schedule:
+        # Daily at 06:07 UTC. A post dated 2026-12-18 goes live on the first
+        # build on or after that date.
+        - cron: "7 6 * * *"
+    workflow_dispatch:
+        inputs:
+            date:
+                description: "UTC date to publish (YYYY-MM-DD). Defaults to today."
+                required: false
+                type: string
+
+permissions:
+    contents: write
+
+concurrency:
+    group: publish-scheduled
+    cancel-in-progress: false
+
+jobs:
+    trigger-build:
+        name: Trigger Cloudflare build for posts due today
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+
+            - name: Setup Node
+              uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+
+            - name: Find scheduled posts due today
+              id: due
+              env:
+                  TARGET_DATE: ${{ inputs.date }}
+              run: node scripts/publish-due-posts.mjs
+
+            - name: Push an empty commit to trigger the Workers Build
+              if: steps.due.outputs.has_due == 'true'
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git commit --allow-empty -m "Publish scheduled posts for ${{ steps.due.outputs.target_date }}"
+                  git push origin HEAD:main
