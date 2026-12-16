@@ -1,0 +1,125 @@
+---
+title: "Smart home news of the week: Apple's Home Collection ships, SmartThings goes paid, and a critical Bosch flaw"
+description: "Smart home news, 14-20 December 2026: Apple's Home Collection goes on sale, the SmartThings API cutoff hits Home Assistant, a critical Bosch Matter Bridge flaw, the Home Assistant Installer beta, long-range Thread, Tapo H500 Matter camera sharing and ESPHome 2026.12."
+date: 2026-12-16
+image: "../../assets/images/imported/flat-lay-of-smart-home-devices-and-smartphone-19089175-1024x712.jpg"
+imageAlt: "Flat lay of smart home devices around a smartphone on a grey background"
+authors: ["misho"]
+categories: ["News"]
+slug: "news/smart-home-news-of-the-week-14-20-december-2026"
+---
+
+Week of 14-20 December 2026 · 7 stories
+
+SmartThings' free API ended on 15 December, Apple's Home Collection goes on sale on 16 December, and Bosch disclosed a 9.9-rated flaw in its Matter Bridge. Here are the seven smart home stories that matter this week, each with what it means for your home.
+
+<Tabs>
+
+<Tab name="Apple Home Collection">
+
+### [Apple's Home Collection goes on sale on 16 December](https://www.engadget.com/2346239/apple-home-collection-available/)
+
+Apple's Home Collection is available from 16 December on Apple's website and in its stores. The lineup, made by LG Electronics and Schneider Electric, covers indoor and outdoor cameras, thermostats, temperature sensors, a video doorbell and a door lock. Each device sets up with one tap on an iPhone and works in the Apple Home app without the maker's own app, and the cameras, doorbell chime and temperature sensors pair with the HomeView smart display and a Siri home hub. LG's video doorbell starts at $250, its outdoor cameras at $300, its smart deadbolt at $350 and its thermostats at $200, with Schneider's thermostats priced similarly. Most models ship in three to five days, but Schneider's thermostat is not on sale yet and likely arrives in early 2027.
+
+**What it means for you:** if your house already runs on Apple Home, this is the first accessory range designed around the Home app from day one. Check which model actually ships before you order, because one thermostat in the range is still waiting for early 2027.
+
+Source: [Engadget, 15 December 2026](https://www.engadget.com/2346239/apple-home-collection-available/)
+Read more: [Smart home news of the week: Apple's thermostat arrives, CES 2027 takes shape, and a robot vacuum deal worth a look](/news/smart-home-news-of-the-week-1-7-december-2026/)
+
+</Tab>
+
+<Tab name="SmartThings cutoff">
+
+### [SmartThings' free API is gone, and the old Home Assistant integration stops working](https://www.nabucasa.com/news/2026-12-15-smartthings-to-home-assistant/)
+
+From 15 December 2026, Samsung charges for access to the SmartThings API, and Home Assistant's old SmartThings integration stops working without a paid Developer Plan. That plan includes 100,000 API calls a month and is sold in a limited set of countries, while the cutoff applies everywhere. Home Assistant's December release replaced the old integration on 2 December, and accounts without a plan have not been able to create API apps since 4 November. Most devices can move to Home Assistant directly: Zigbee and Z-Wave sensors and buttons pair with an adapter, Hue, Shelly and TP-Link gear uses the brand's own integration, and Matter or Thread devices transfer with a pairing code shared from the SmartThings app. Samsung appliances need workarounds. Nabu Casa suggests an energy-monitoring smart plug for the washer, a Zigbee vibration sensor for the dryer, a contact sensor plus a wireless temperature sensor for the fridge, and a SwitchBot Bot over the Clean button of a Jet Bot vacuum. The community LocalThings integration controls most Samsung appliances from about 2022 onward over the local network, without a cloud account, but it is unofficial.
+
+**What it means for you:** if you run Samsung appliances or SmartThings hubs in Home Assistant, you have two routes: pay for the Developer Plan where it is sold, or move the devices over. The appliance workarounds report basic states such as a finished cycle or an open door. They do not give cycle progress or remote settings.
+
+Source: [Nabu Casa, 15 December 2026](https://www.nabucasa.com/news/2026-12-15-smartthings-to-home-assistant/)
+Read more: [Best smart plugs for Home Assistant](/smart-home/best-smart-plugs-for-home-assistant-5-picks-that-actually-earn-their-outlet/)
+
+</Tab>
+
+<Tab name="Bosch flaw">
+
+### [Bosch's Smart Home Controller II has a 9.9-rated Matter Bridge hole](https://www.smarthomeassistent.de/news/smarthome-4/zentralen-systeme-4/)
+
+Bosch published a critical security flaw in its Smart Home Controller II under the identifier CVE-2026-102440 and rated it 9.9 out of 10 on the CVSS scale. The flaw sits in the service that runs the Matter Bridge, and an attacker on the same home network can use it to run their own code on the controller. A newer firmware closes the gap.
+
+**What it means for you:** if a Bosch Smart Home Controller II runs your Matter devices, install the latest firmware now. The attack needs access to your home network, but that includes any compromised phone, laptop or smart device on the same Wi-Fi.
+
+Source: [SmarthomeAssistent, 15 December 2026](https://www.smarthomeassistent.de/news/smarthome-4/zentralen-systeme-4/)
+
+</Tab>
+
+<Tab name="HA Installer">
+
+### [Home Assistant's new installer handles Raspberry Pi, Proxmox and Macs](https://www.maison-et-domotique.com/en/176933-no-more-complicated-installations-home-assistant-unveils-its-universal-installer/)
+
+Home Assistant Installer is a free app for Windows, macOS and Linux that automates the Home Assistant OS install. It is open source under Apache 2.0 and part of the Open Home Foundation. The first beta arrived on 1 December 2026 and a second beta followed on 2 December with a signed Windows installer. The app prepares microSD cards for Raspberry Pi and ODROID boards, writes a USB install drive for x86-64 and ARM64 mini PCs, supports the Home Assistant Green and Yellow hubs, creates a virtual machine on a Proxmox VE server through its API, and sets up a Mac virtual machine through UTM. During the beta it needs Windows 10 or 11 on x64, macOS 14.5 or newer, or Ubuntu 22.04, Debian 12 or a supported Fedora release, and the Windows and Linux ARM64 versions are not available yet.
+
+**What it means for you:** if you have a spare mini PC or a Proxmox host, this removes the image-writing steps that stop most people before they start. It is still beta, so do not reinstall a setup that already works. And remember that installing Home Assistant OS erases the drive you point it at.
+
+Source: [Maison et Domotique, 14 December 2026](https://www.maison-et-domotique.com/en/176933-no-more-complicated-installations-home-assistant-unveils-its-universal-installer/)
+
+</Tab>
+
+<Tab name="Tapo over Matter">
+
+### [Tapo H500 hub will pass Tapo cameras to other platforms over Matter](https://www.smarthomeassistent.de/news/smarthome-4/zentralen-systeme-4/)
+
+TP-Link says the Tapo H500 hub will share Tapo cameras with other smart home systems over Matter. According to TP-Link, the hub needs firmware 1.3.28 or newer for that job. The version is missing from the public release notes so far, so it is not clear whether the update has reached devices yet. TP-Link showed the H500 HomeBase in May 2025.
+
+**What it means for you:** if you already own Tapo cameras and the H500 hub, a Matter bridge would put them in front of Apple Home, Google Home or Alexa without a second camera. Until the firmware shows up, the local route into Home Assistant is still ONVIF, which needs no hub at all. Our guide walks through it: [Tapo cameras in Home Assistant with ONVIF](/smart-home/tapo-cameras-home-assistant-onvif/).
+
+Source: [SmarthomeAssistent, 16 December 2026](https://www.smarthomeassistent.de/news/smarthome-4/zentralen-systeme-4/)
+
+</Tab>
+
+<Tab name="Thread Tweed">
+
+### [Tweed promises a longer-range Thread mesh, backed by Nordic and Silicon Labs](https://hausmesh.com/news/tweed-promises-longer-range-thread-mesh-backed-by-chipmakers)
+
+A new Thread option called Tweed promises better signal penetration and greater reach across an IPv6 mesh network. Nordic Semiconductor, Silicon Labs and other chipmakers back it. What it would mean for Matter devices is not yet known, and its availability has not been confirmed.
+
+**What it means for you:** nothing to buy yet. Better Thread range would help battery sensors in basements, garages and thick-walled rooms, but until certified hardware ships, the fix for a weak Thread mesh is still another border router or a mains-powered Thread device in the dead spot.
+
+Source: [Hausmesh, 15 December 2026](https://hausmesh.com/news/tweed-promises-longer-range-thread-mesh-backed-by-chipmakers)
+Read more: [Zigbee vs Wi-Fi vs Matter](/smart-home/zigbee-vs-wifi-vs-matter/)
+
+</Tab>
+
+<Tab name="ESPHome and Music Assistant">
+
+### [ESPHome 2026.12 and Music Assistant 2.11 arrive today](https://paulusschoutsen.nl/ohf-daily/)
+
+The Open Home Foundation shipped two releases on 16 December. ESPHome 2026.12 brings leaner builds and an optional component that keeps a copy of a homemade device's configuration inside its firmware, ready to download if the original files are lost. Values in secrets.yaml are left empty by default, and hiding secrets elsewhere is best effort, so the stored files are still sensitive and need an encrypted connection unless you override that. Music Assistant 2.11 brings redesigned browsing, a setup wizard and an opt-in community catalog, and every music source now has an owner with sharing controls: keep it private, share it with chosen people, or open it to the household and guests. Playback favours the listener's own account, favourites stay personal and listening statistics belong to each person. On 15 December the foundation also announced that WLED creator Christian Schwinne donated the project and joined full time. Separately, ESPHome now asks owners to plan replacing ESP8266 devices with an ESP32 variant as soon as they can, because the underlying Wi-Fi software no longer receives security updates.
+
+**What it means for you:** if you run ESPHome, make a backup before updating, and consider the new configuration backup component. If you still have ESP8266 sensors in service, start planning their replacements. Music Assistant households with shared accounts get the biggest change: each listener can keep their own recommendations and history.
+
+Source: [OHF Daily, 16 December 2026](https://paulusschoutsen.nl/ohf-daily/)
+
+</Tab>
+
+</Tabs>
+
+<Notice type="info" title="Before you update">
+
+Firmware and app updates roll out in stages. Check the release notes for your exact hardware before installing, and back up your Home Assistant configuration first.
+
+</Notice>
+
+## About the authors
+
+![Misho, author of GrowAndFix, with his dog Sushi](../../assets/images/imported/misho-author-square.jpg)
+
+### Misho
+
+Hi, I'm Misho. I test smart home gear, garden tools and DIY ideas in my own house and garden in Romania. I write about what actually works, and what doesn't.
+
+![Sushi, the dog and Chief Garden Inspector of GrowAndFix](../../assets/images/imported/sushi-author-square.jpg)
+
+### Sushi
+
+Chief Garden Inspector. Supervises all lawn tests from the shade. Has never written a word, but the garden has never looked better.
