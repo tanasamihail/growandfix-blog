@@ -14,11 +14,11 @@ GrowAndFix publishes practical guides and product reviews about the home, garden
 
 ## Safety first
 
-DIY projects, power tools, garden machinery and electrical work can be dangerous. Always follow the manufacturer’s instructions, wear suitable protection, switch off power where relevant, and hire a qualified professional for electrical, gas or structural work. You are responsible for your own safety when following any guide on this site.
+DIY projects, power tools, garden machinery and electrical work can be dangerous. Always follow the manufacturer's instructions, wear suitable protection, switch off power where relevant, and hire a qualified professional for electrical, gas or structural work. You are responsible for your own safety when following any guide on this site.
 
 ## No warranties
 
-Content is provided “as is”, without any guarantee that it is complete, accurate or up to date. Products change, prices change, and models are replaced. We update articles when we can, but we cannot promise that everything on the site is current at all times.
+Content is provided "as is", without any guarantee that it is complete, accurate or up to date. Products change, prices change, and models are replaced. We update articles when we can, but we cannot promise that everything on the site is current at all times.
 
 ## External links
 

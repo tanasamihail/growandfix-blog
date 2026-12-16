@@ -6,7 +6,7 @@ draft: false
 
 Last updated: 8 December 2026
 
-GrowAndFix (growandfix.com) is a personal website run by Mihail (“Misho”). This policy explains what data we collect when you visit the site, and what we do with it. If you have any questions, contact us at contact@growandfix.com.
+GrowAndFix (growandfix.com) is a personal website run by Mihail ("Misho"). This policy explains what data we collect when you visit the site, and what we do with it. If you have any questions, contact us at contact@growandfix.com.
 
 ## What we collect
 
@@ -14,7 +14,7 @@ GrowAndFix (growandfix.com) is a personal website run by Mihail (“Misho”). T
 - Cookies. Google Analytics sets cookies to recognise repeat visits. WordPress may also set cookies if you leave a comment. You can delete or block cookies in your browser settings at any time; the site still works without them.
 - Comments. If you leave a comment, WordPress stores the name, email address and IP address you provide, together with the comment text. This is used only to display and moderate the comment. Your email address is never shown publicly, shared or sold.
 - Contact by email. If you email us, we use your address only to reply to you.
-- Affiliate links. Clicking a link to Amazon may set cookies from Amazon. Amazon’s own privacy policy applies to that. We do not receive your personal data from Amazon.
+- Affiliate links. Clicking a link to Amazon may set cookies from Amazon. Amazon's own privacy policy applies to that. We do not receive your personal data from Amazon.
 
 ## What we do not collect
 
@@ -32,7 +32,7 @@ Comments stay published until you ask us to delete them, or until we remove them
 
 If you are in the European Union, you have the right to access, correct or delete your personal data, to restrict how it is used, to receive a copy of it, and to object to its processing. You can withdraw consent for cookies at any time by deleting them from your browser. To exercise any of these rights, email contact@growandfix.com. You also have the right to lodge a complaint with your national data protection authority (in Romania, the ANSPDCP).
 
-## Children’s privacy
+## Children's privacy
 
 This site is written for adults. We do not knowingly collect data from children.
 
