@@ -139,3 +139,16 @@ describe("canonical host and scheme", () => {
     expect(canonical("https://growandfix-blog.account.workers.dev/")).toBeNull();
   });
 });
+
+describe("Search Console ownership", () => {
+  it("serves the verification file with a plain 200 at the exact path", async () => {
+    const response = handle("/googlealf488d745c3e15b4.html");
+    expect(response?.status).toBe(200);
+    expect(response?.headers.get("Content-Type")).toBe("text/html; charset=utf-8");
+    expect(await response?.text()).toBe("google-site-verification: googlealf488d745c3e15b4.html");
+  });
+
+  it("leaves every other path alone", () => {
+    expect(location("/googlealf488d745c3e15b5.html")).toBeNull();
+  });
+});

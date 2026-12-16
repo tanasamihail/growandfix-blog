@@ -32,6 +32,17 @@ const YOAST_SITEMAPS = new Set([
   "/author-sitemap.xml",
 ]);
 
+/**
+ * Search Console ownership proofs, served straight from the script.
+ *
+ * `html_handling: "auto-trailing-slash"` answers `/name.html` with a 307 to
+ * `/name`, and Google wants a plain 200 at the exact path, so the body is
+ * repeated here. The same file also sits in `public/` for reference.
+ */
+const VERIFICATION_FILES = {
+  "/googlealf488d745c3e15b4.html": "google-site-verification: googlealf488d745c3e15b4.html",
+};
+
 const redirect = (location, status = 301) =>
   new Response(null, { status, headers: { Location: location } });
 
@@ -82,6 +93,13 @@ function rewriteArchive(pathname, from, to, mapSegment = (s) => s) {
 
 /** Returns a redirect Response, a 404, or null to fall through to assets. */
 export function handle(pathname) {
+  const verification = VERIFICATION_FILES[pathname];
+  if (verification) {
+    return new Response(verification, {
+      headers: { "Content-Type": "text/html; charset=utf-8" },
+    });
+  }
+
   if (GONE_EXACT.has(pathname) || GONE_PREFIXES.some((p) => pathname.startsWith(p))) {
     return new Response("Not found", { status: 404 });
   }
