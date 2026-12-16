@@ -6,9 +6,15 @@ updatedDate: 2026-11-19
 image: "../../assets/images/imported/pexels-photo-96612.jpg"
 authors: ["misho"]
 categories: ["Smart Home"]
+tags: ["tapo", "home-assistant", "onvif"]
 slug: "smart-home/tapo-cameras-home-assistant-onvif"
 ---
 
+<Notice type="success" title="Reader-supported">
+
+GrowAndFix is reader-supported. When you buy through links on this page, I may earn an affiliate commission at no extra cost to you.
+
+</Notice>
 Short answer first: yes, Tapo cameras work in Home Assistant, and you do not need the Tapo cloud to do it. The ONVIF integration pulls the live stream straight from the camera over your home network. You get the live view, snapshots, and, depending on your model, a few extra entities like motion-related sensors or pan and tilt controls. What you do not get is everything the Tapo app keeps for itself: cloud recordings, the app's own timeline, and some detection settings still live in the app. For most people that trade is worth it. Your cameras land on the same dashboard as your lights and plugs, and the video never has to leave your house.
 
 This is the setup running at my place. Home Assistant sits on a small mini PC, and the Tapo cameras talk to it locally. No port forwarding, no sharing the cameras with third-party cloud services. The whole job takes about ten minutes per camera, and most of it is one setting people miss.
@@ -54,7 +60,7 @@ The live stream is the main thing, and it works well. You can view it on your da
 
 <Notice type="warning" title="What stays in the Tapo app">
 
-The honest limits: anything tied to TP-Link's own services stays in their app. Cloud clips are the obvious one. Some detection settings are only adjustable in the Tapo app too, and firmware updates run through the app as well. So the Tapo app does not get deleted from your phone; it just stops being the place you check your cameras day to day. Recording to a card in the camera, if your model supports it, keeps working as it did.
+The honest limits: anything tied to TP-Link's own services stays in their app. Cloud clips are the obvious one. Some detection settings are only adjustable in the Tapo app too, and firmware updates run through the app as well. So the Tapo app does not get deleted from your phone; it just stops being the place you check your cameras day to day. Recording to a card in the camera, if your model supports it, keeps working as it did. For the latest Tapo H500 Matter news, see our [smart home news roundup for 14-20 December 2026](/news/smart-home-news-of-the-week-14-20-december-2026/).
 
 </Notice>
 

@@ -84,7 +84,7 @@ export const siteConfig = {
     popularTopics: {
       title: "Popular topics",
       description: "Browse posts by topic",
-      tags: ["Home Assistant", "Robot Mowers", "Air Purifiers"],
+      tags: ["Home Assistant", "Robot Mower", "Matter"],
       postsPerTag: 4,
     },
 
