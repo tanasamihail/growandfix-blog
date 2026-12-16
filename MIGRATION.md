@@ -313,6 +313,9 @@ Once the new site is verified, take a final export and then cancel the plan.
 - [ ] Canonical tag contains `growandfix.com`, not `workers.dev`
 - [ ] After DNS cutover: submit `https://growandfix.com/sitemap-index.xml` in
       Google Search Console
+- [ ] Keep `public/googlealf488d745c3e15b4.html` in the repo: it is the Search
+      Console ownership proof for the `https://growandfix.com/` property, and
+      removing it drops verification
 - [ ] Request re-indexing for the top 5 posts
 - [ ] Keep monitoring the old WordPress host for traffic until it dies down
 
