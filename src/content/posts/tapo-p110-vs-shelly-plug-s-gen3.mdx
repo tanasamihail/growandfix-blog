@@ -30,6 +30,38 @@ On paper the two look interchangeable. Both connect over Wi-Fi, both measure ene
 
 ## Tapo P110: the cheap way to meter half the house
 
+<AmazonProduct
+  productName="TP-Link Tapo P110 Smart Plug (2-Pack)"
+  productDescription="Wi-Fi smart plug with energy monitoring, a wide body and a budget price for metering appliances around the house."
+  productFeatures={[
+    "Energy monitoring for power draw and total consumption",
+    "16 A rated on the European version",
+    "Wi-Fi 2.4 GHz with Bluetooth setup",
+    "Matter over Wi-Fi on current units, with P110M listed separately",
+    "Reports to Home Assistant through the Tapo integration"
+  ]}
+  productLink="https://www.amazon.com/dp/B0B7NK25BJ?tag=growandfix20-20"
+  productImage="https://m.media-amazon.com/images/I/51+6ni679gL._SL1000_.jpg"
+  productRating={4.6}
+  ratingNote="4.6 out of 5 from 3,324 Amazon ratings, checked 16 December 2026"
+  recommendedBadge="Budget pick"
+  importantConsiderations={[
+    "Check the plug type for your country before buying.",
+    "About 72 mm wide across the face, so check double sockets.",
+    "Matter support depends on the hardware revision; check the box."
+  ]}
+  pros={[
+    "Cheapest way to meter several appliances",
+    "16 A European rating covers most single appliances",
+    "Setup takes a few minutes per plug"
+  ]}
+  cons={[
+    "Wide body can block the next socket",
+    "Relies on TP-Link's app for setup and firmware",
+    "The plug itself does very little thinking"
+  ]}
+/>
+
 Setup runs through the Tapo app and takes a few minutes per plug. From there it appears in Home Assistant through the Tapo integration and reports power draw and total consumption, so it feeds the energy dashboard like any other metered device. Current P110 units also support Matter over Wi-Fi, and some shops list the Matter version as the P110M. In Home Assistant the plain integration is the simpler path and the one I use.
 
 ![Flat lay of smart home devices and smartphone](../../assets/images/imported/flat-lay-of-smart-home-devices-and-smartphone-19089175-1024x712.jpg)
@@ -40,9 +72,40 @@ The weaknesses are physical and philosophical. The body is wide. On some double 
 
 Buy the Tapo if you want energy numbers on several appliances and would rather spend the savings on the next project. That describes most rooms in most houses.
 
-[Check price on Amazon](https://www.amazon.com/s?k=Tapo+P110+smart+plug+energy+monitoring&tag=growandfix20-20)
-
 ## Shelly Plug S Gen3: small body, deep toolbox
+
+<AmazonProduct
+  productName="Shelly Plug S Gen3 Smart Plug"
+  productDescription="Wi-Fi smart plug with a 44 x 44 mm face, local web interface, MQTT and on-device scripting for local control."
+  productFeatures={[
+    "44 x 44 mm face with a 70 mm deep body",
+    "12 A rated, 2500 W maximum for resistive loads",
+    "Built-in local web interface, MQTT and webhooks",
+    "JavaScript scripts and schedules stored on the device",
+    "Bluetooth gateway for BLE sensors",
+    "Matter support, though enabling it disables scripting"
+  ]}
+  productLink="https://www.amazon.com/dp/B0GFWVG8XP?tag=growandfix20-20"
+  productImage="https://m.media-amazon.com/images/I/71Q7OnRyf8L._SL1500_.jpg"
+  productRating={4.6}
+  ratingNote="4.6 out of 5 from 975 Amazon ratings, checked 16 December 2026"
+  recommendedBadge="Best Local Control"
+  importantConsiderations={[
+    "The LED ring is bright in a dark room unless dimmed or switched off.",
+    "The 12 A and 2500 W ceiling is fine for most loads, but check big space heaters.",
+    "Turning Matter on disables on-device scripting."
+  ]}
+  pros={[
+    "Local web interface and MQTT",
+    "Runs automations and scripts on the plug itself",
+    "Slim face keeps the next socket usable"
+  ]}
+  cons={[
+    "Costs more per plug than the Tapo",
+    "12 A and 2500 W ceiling limits heavy heaters",
+    "App is less polished than mainstream brands"
+  ]}
+/>
 
 The Shelly's face measures 44 × 44 mm, small enough that the socket next to it stays usable. The body runs 70 mm deep, so behind furniture that sits flat against the wall you should check the clearance once. Everywhere else the size stops being a topic, which is the point.
 
@@ -51,8 +114,6 @@ Software is where this plug earns its higher price. It has a local web interface
 The honest downsides: it costs noticeably more per plug than the Tapo, and the rating is 12 A with a 2500 W ceiling for resistive loads. Fine for almost everything, but a big space heater runs close to that ceiling. The LED ring around the button is bright in a dark room. You can dim it or switch it off in the settings.
 
 Buy the Shelly if you want control that stays local, automations that live on the device, or a plug that fits where the Tapo physically cannot.
-
-[Check price on Amazon](https://www.amazon.com/s?k=Shelly+Plug+S+Gen3&tag=growandfix20-20)
 
 ## Which one for which job?
 

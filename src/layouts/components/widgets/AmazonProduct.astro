@@ -8,6 +8,7 @@ interface Props {
   productLink: string;
   productImage: string;
   productRating: number; // Rating out of 5
+  ratingNote?: string; // Source and check date for the displayed rating
   importantConsiderations?: string[];
   pros?: string[];
   cons?: string[];
@@ -21,6 +22,7 @@ const {
   productLink,
   productImage,
   productRating,
+  ratingNote,
   importantConsiderations,
   pros,
   cons,
@@ -158,6 +160,9 @@ if (emitSprite) locals.__amzSprite = true;
             <span class="text-sm font-semibold text-gray-900 dark:text-white">{productRating}</span>
             <span class="text-sm text-gray-500 dark:text-gray-400">· {ratingWord}</span>
           </div>
+          {ratingNote && (
+            <p class="text-xs text-gray-500 dark:text-gray-400 -mt-1.5 mb-3">{ratingNote}</p>
+          )}
 
           <!-- Product Description -->
           <p class="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">{productDescription}</p>
