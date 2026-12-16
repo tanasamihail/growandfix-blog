@@ -20,7 +20,7 @@ becomes a preview deployment with its own URL.
 | `src/config/site.ts` | site identity, hero copy, homepage sections, page headings | GrowAndFix |
 | `src/config/menu.json` | header + footer navigation | Home, Guides, Topics ▾, About, Contact |
 | `src/config/social.json` | public social profiles | website only |
-| `src/config/config.json` | contact email + form endpoint | `contact@growandfix.com`, form disabled |
+| `src/config/config.json` | contact email + form endpoint | `contact@growandfix.com`, FormSubmit endpoint |
 | `src/styles/global.css` | brand palette | GrowAndFix green `#2f7d32` |
 | `src/content/posts/` | guides and reviews | 12 imported posts |
 | `src/content/pages/` | legal pages | 4 imported pages |
@@ -86,9 +86,10 @@ npm run verify
 
 - `src/config/social.json` — only the website is set. Add YouTube, Instagram,
   Facebook or X if you want them in the header and footer.
-- `src/config/config.json` — contact form is intentionally disabled. Point
-  `contact_form_action` at a form endpoint (for example a Cloudflare Worker or
-  Formspree) to switch the form back on.
+- `src/config/config.json` - the contact form posts to FormSubmit, which
+  forwards messages to `contact@growandfix.com`. Confirm the first submission
+  from the email FormSubmit sends before relying on delivery. Swap
+  `contact_form_action` for another POST endpoint if you prefer.
 
 ---
 
@@ -364,7 +365,7 @@ the RSS feed until a build runs on or after that date.
 To schedule a post:
 
 1. Write the MDX file in `src/content/posts/` as usual.
-2. Set `date:` to the UTC date it should go live (for example `2026-12-18`).
+2. Set `date:` to the UTC date it should go live (for example `2026-12-17`).
 3. Leave `draft` out or set it to `false`.
 4. Commit and push. The post stays hidden until its date.
 

@@ -230,8 +230,9 @@ The contact page renders a deliverable form only after you configure a real endp
 
 To go live:
 
-1. Set `params.contact_form_action` to an endpoint that accepts `POST` requests — your own backend or a form service.
+1. Set `params.contact_form_action` to an endpoint that accepts `POST` requests, such as `https://formsubmit.co/contact@growandfix.com` or your own backend.
 2. Add only the public address, email, and phone details you want displayed.
+3. With FormSubmit, submit the form once and open the confirmation email sent to the configured address. Delivery starts after that confirmation.
 
 This theme is static and ships no mailer. Handling submissions, success messages, and error recovery is the responsibility of the endpoint you configure.
 

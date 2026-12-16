@@ -61,12 +61,22 @@ const hasContactInfo = Boolean(address || email || phone);
         </div>
         {formConfigured && (
         <div class="md:col-span-8">
+          <div
+            id="contact-success"
+            class="hidden mb-6 rounded-md border border-green-300 bg-green-50 p-4 text-green-900 dark:border-green-700 dark:bg-green-950/40 dark:text-green-200"
+            role="status"
+          >
+            Thanks, your message was sent. I usually reply within 2-3 working days.
+          </div>
           <form
             class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md"
             method="POST"
             action={contact_form_action}
             data-astro-reload
           >
+            <input type="hidden" name="_subject" value="New message from growandfix.com" />
+            <input type="hidden" name="_next" value="https://growandfix.com/contact/?sent=1" />
+            <input type="hidden" name="_template" value="table" />
             {!formConfigured && (
               <p class="mb-5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200" role="status">
                 Contact form delivery is not configured yet. Set a form endpoint in <code>src/config/config.json</code>.
@@ -130,6 +140,9 @@ const hasContactInfo = Boolean(address || email || phone);
                 {formConfigured ? "Submit Now" : "Form Not Configured"}
               </button>
             </div>
+            <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">
+              Your name, email and message are used only to reply. See the <a href="/privacy-policy/" class="underline hover:text-accent-600 dark:hover:text-accent-400">privacy policy</a>.
+            </p>
           </form>
         </div>
         )}
@@ -157,4 +170,10 @@ const hasContactInfo = Boolean(address || email || phone);
       </div>
     </div>
   </section>
+  <script>
+    const success = document.getElementById("contact-success");
+    if (success && new URLSearchParams(window.location.search).get("sent") === "1") {
+      success.classList.remove("hidden");
+    }
+  </script>
 </Layout>
