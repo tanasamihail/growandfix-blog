@@ -4,10 +4,14 @@
  * Workers static assets do not read a `_redirects` file (that feature is
  * Pages-only), so the WordPress -> Astro 301 map lives here instead.
  *
- * Only the paths listed in `assets.run_worker_first` in `wrangler.jsonc`
- * reach this script. Every other request is served straight from the asset
- * manifest in `dist/`, so normal page views do not invoke the Worker.
+ * `assets.run_worker_first` is a plain boolean in `wrangler.jsonc`, so every
+ * request reaches this script. It answers the canonical host and scheme
+ * redirects and the legacy map, then hands everything else to the asset
+ * manifest in `dist/`.
  */
+
+/** The one hostname search engines should index. */
+const CANONICAL_HOST = "growandfix.com";
 
 /** WordPress category slugs that were renamed during the migration. */
 const CATEGORY_SLUGS = {
@@ -30,6 +34,37 @@ const YOAST_SITEMAPS = new Set([
 
 const redirect = (location, status = 301) =>
   new Response(null, { status, headers: { Location: location } });
+
+/** Hosts used by `wrangler dev` and `npm run preview:worker`. */
+function isLocalHost(hostname) {
+  return (
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "[::1]" ||
+    hostname.endsWith(".localhost")
+  );
+}
+
+/**
+ * One hostname, one scheme.
+ *
+ * `http://growandfix.com/x` and `https://www.growandfix.com/x` both become
+ * `https://growandfix.com/x`, path and query untouched. The zone's
+ * "Always Use HTTPS" setting is not available through the deploy pipeline, so
+ * the Worker enforces the scheme itself.
+ */
+export function canonicalRedirect(url) {
+  if (isLocalHost(url.hostname)) return null;
+
+  const isWww = url.hostname === `www.${CANONICAL_HOST}`;
+  const isApexOverHttp = url.hostname === CANONICAL_HOST && url.protocol !== "https:";
+  if (!isWww && !isApexOverHttp) return null;
+
+  const target = new URL(url);
+  target.protocol = "https:";
+  target.hostname = CANONICAL_HOST;
+  return redirect(target.toString());
+}
 
 /**
  * Rewrite a single taxonomy archive path.
@@ -94,6 +129,10 @@ export function handle(pathname) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    const canonical = canonicalRedirect(url);
+    if (canonical) return canonical;
+
     const response = handle(url.pathname);
     if (response) return response;
 

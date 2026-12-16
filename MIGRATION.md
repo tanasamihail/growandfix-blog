@@ -112,10 +112,10 @@ Post URLs are preserved exactly through the `slug` frontmatter. The following
 routes changed shape and are handled by `worker/index.js` (301, permanent):
 
 Workers static assets do not read `_redirects` (that is a Pages-only feature),
-so the redirect map is a small Worker script instead. `wrangler.jsonc` lists
-the legacy paths in `assets.run_worker_first`, which means only those paths
-invoke the Worker — normal page views are served straight from `dist/` and do
-not burn Worker invocations.
+so the redirect map is a small Worker script instead. `wrangler.jsonc` sets
+`assets.run_worker_first` to `true`, so every request reaches the script: it
+answers the canonical host and scheme redirects first, then the legacy map,
+then falls through to `dist/`.
 
 | Old WordPress URL | New URL |
 | --- | --- |
@@ -195,7 +195,7 @@ as static assets and to route a fixed list of legacy paths through
 | `assets.binding` | `ASSETS`, used by the script to fall through to static files |
 | `assets.not_found_handling` | `404-page` serves the themed `404.html` |
 | `assets.html_handling` | `auto-trailing-slash` keeps `/post/` URLs as-is |
-| `assets.run_worker_first` | Legacy WordPress paths only, so normal traffic skips the Worker |
+| `assets.run_worker_first` | `true` — the script owns canonical host/scheme redirects and the legacy map |
 | `observability.enabled` | Live logs in the dashboard |
 
 Because `wrangler.jsonc` is committed, Wrangler skips its auto-configuration
