@@ -7,33 +7,27 @@ cream text panel and real cover images from the published posts.
 
 ## Account status
 
-The account has not been created yet. Signup asks for an email verification
-code and may show a CAPTCHA, and this workspace has no access to the
-`contact@growandfix.com` inbox.
+The business account exists at `https://www.pinterest.com/growandfix/` and the
+URL is set in `src/config/social.json`. The profile still needs the remaining
+setup below, and the first pins from this folder still need to be uploaded.
 
 To finish the account:
 
-1. Go to `https://www.pinterest.com/business/create/` and choose **Create a
-   business account** (it is free and unlocks analytics).
-2. Sign up with `contact@growandfix.com` and a strong password. Store the
-   password in a password manager, never in the repo.
-3. Verify the email using the code Pinterest sends.
-4. Use a name and handle close to `GrowAndFix` and `growandfix`. If the handle
-   is taken, try `growandfixcom` or `growandfixgarden`.
-5. Upload `pinterest/avatar.png` as the profile photo.
-6. Paste the bio below into the profile description.
-7. Create the three boards below and paste their descriptions.
-8. Claim the website `growandfix.com` in Settings > Claimed accounts. Pinterest
+1. Open the profile and check the name is `GrowAndFix`, the bio matches the copy
+   below and the photo is `pinterest/avatar.png`.
+2. Create the three boards below and paste their descriptions.
+3. Claim the website `growandfix.com` in Settings > Claimed accounts. Pinterest
    offers an HTML meta tag or a DNS TXT record. If you choose the meta tag,
    send the tag here and it can be added to the site head.
-9. Once the profile URL exists, add it to `src/config/social.json` in the
-   `"pinterest"` field.
+4. Upload the pins in the order listed under the first upload schedule.
 
 ## Profile
 
 **Name:** GrowAndFix
 
-**Handle:** `growandfix` (fallbacks: `growandfixcom`, `growandfixgarden`)
+**Handle:** `growandfix`
+
+**Profile URL:** `https://www.pinterest.com/growandfix/`
 
 **Bio:**
 
