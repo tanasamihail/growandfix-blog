@@ -7,6 +7,14 @@
   "observability": {
     "enabled": true
   },
+  // The apex is wired in the dashboard. www is declared here so this script
+  // also answers https://www.growandfix.com/* and can send it to the canonical
+  // host. Both patterns are listed because a deploy replaces the route list.
+  "routes": [
+    { "pattern": "growandfix.com/*", "zone_name": "growandfix.com" },
+    { "pattern": "www.growandfix.com/*", "zone_name": "growandfix.com" }
+  ],
+  "workers_dev": true,
   "assets": {
     // Astro writes the production site here (`npm run build`).
     "directory": "./dist",
