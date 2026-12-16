@@ -135,6 +135,23 @@ then falls through to `dist/`.
 Pagination and category sub-paths are carried across, so
 `/category/home-diy/page/2/` lands on `/categories/home-and-diy/page/2/`.
 
+### One hostname, one scheme
+
+`worker/index.js` also enforces the canonical URL, because the zone settings
+that normally do it (Always Use HTTPS and a www redirect rule) are dashboard
+only:
+
+| Request | Response |
+| --- | --- |
+| `http://growandfix.com/x` | `301` to `https://growandfix.com/x` |
+| `https://www.growandfix.com/x` | `301` to `https://growandfix.com/x` |
+| `http://www.growandfix.com/x` | `301` to `https://growandfix.com/x` |
+
+Path and query string are preserved. `wrangler.jsonc` routes both
+`growandfix.com/*` and `www.growandfix.com/*` to the Worker; list both,
+because a deploy replaces the whole route list. Local preview hosts
+(`localhost`, `127.0.0.1`) are exempt so `wrangler dev` keeps working.
+
 `tests/redirects.test.ts` locks the map down; `npm test` fails if a rule
 regresses.
 
@@ -143,6 +160,8 @@ After going live, spot-check with:
 ```bash
 curl -I https://growandfix.com/category/garden-yard/
 curl -I https://growandfix.com/garden-yard/anthbot-m9-review/
+curl -I http://growandfix.com/
+curl -I https://www.growandfix.com/blog/
 ```
 
 You want `301` for the first and `200` for the second.
@@ -268,12 +287,13 @@ only after the `workers.dev` build passes the checklist in section 8.
 2. Cloudflare shows two nameservers. At your domain registrar (or in the
    web-host.ro panel), replace `ns1.web-host.ro` / `ns2.web-host.ro` with the
    Cloudflare pair. Propagation is usually under an hour.
-3. In **Workers & Pages → growandfix-blog → Settings → Domains & Routes**, add
-   `growandfix.com` and `www.growandfix.com`. Cloudflare creates the DNS records
-   and issues the certificate automatically.
-4. Decide on the canonical host. Recommended: redirect `www` → apex (or the
-   reverse) with a Cloudflare Redirect Rule, then confirm the non-canonical host
-   301s.
+3. Both hostnames are already declared as zone routes in `wrangler.jsonc`
+   (`growandfix.com/*` and `www.growandfix.com/*`), so the Git deploy wires
+   them to the Worker. If you add a hostname in the dashboard instead, add the
+   matching pattern to `routes` in the same commit, because a deploy replaces
+   the route list.
+4. The canonical host is `growandfix.com`. No redirect rule is needed: the
+   Worker sends `www` and plain `http` there (section 4).
 
 Keep the old WordPress hosting active for at least 2–4 weeks after cutover.
 Once the new site is verified, take a final export and then cancel the plan.
@@ -289,6 +309,7 @@ Once the new site is verified, take a final export and then cancel the plan.
 - [ ] `/rss.xml` and `/sitemap-index.xml` load
 - [ ] A bogus URL shows the themed 404
 - [ ] Redirects return 301 (section 4)
+- [ ] `http://growandfix.com/` 301s to `https://`, and `www` 301s to the apex
 - [ ] Canonical tag contains `growandfix.com`, not `workers.dev`
 - [ ] After DNS cutover: submit `https://growandfix.com/sitemap-index.xml` in
       Google Search Console
