@@ -137,12 +137,12 @@ You want `301` for the first and `200` for the second.
 
 ## 5. Deploy to Cloudflare Pages
 
-1. GitHub: create an empty repo named **`growandfix-blog`** (no README, no
-   `.gitignore`).
-2. Push this repo (see section 6).
+1. ~~GitHub: create an empty repo named `growandfix-blog`~~ — **done**:
+   https://github.com/tanasamihail/growandfix-blog
+2. ~~Push this repo~~ — **done**, `main` is up to date (see section 6).
 3. Cloudflare dashboard → **Workers & Pages** → **Create application** →
    **Pages** → **Connect to Git**.
-4. Pick the repo. Settings:
+4. Pick the repo (`tanasamihail/growandfix-blog`). Settings:
 
    | Setting | Value |
    | --- | --- |
@@ -170,16 +170,34 @@ not allow it.
 
 ---
 
-## 6. Push the repo to GitHub
+## 6. The GitHub repository
 
-The clone still points at the theme repo. Replace `YOUR-USER` with your GitHub
-username:
+The site lives at **https://github.com/tanasamihail/growandfix-blog** and the
+first commit is already pushed. Remotes are:
 
 ```bash
-git remote rename origin upstream
-git remote add origin https://github.com/YOUR-USER/growandfix-blog.git
-git branch -M main
-git push -u origin main
+git remote -v
+# origin    https://github.com/tanasamihail/growandfix-blog.git
+# upstream  https://github.com/bitdoze/bitdoze-astro-theme.git
+```
+
+Authentication uses Git Credential Manager, which was configured on this
+machine and stores the token in Windows Credential Manager. Normal
+`git push` / `git pull` therefore need no passwords or codes. If the
+credential ever expires:
+
+```bash
+git-credential-manager github login
+```
+
+That opens the browser and stores a fresh token — no code to type.
+
+Everyday workflow:
+
+```bash
+git add -A
+git commit -m "Add a post"
+git push
 ```
 
 Keeping `upstream` means you can pull theme improvements later:
