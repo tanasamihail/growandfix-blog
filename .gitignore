@@ -28,3 +28,7 @@ pnpm-debug.log*
 .impeccable/
 temp_vision_images/
 skills-lock.json
+
+# cloudflare / wrangler
+.wrangler/
+.dev.vars

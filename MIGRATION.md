@@ -1,15 +1,15 @@
-# GrowAndFix migration guide (WordPress → Astro on Cloudflare Pages)
+# GrowAndFix migration guide (WordPress → Astro on Cloudflare Workers)
 
 This repo is the GrowAndFix site, rebuilt on the
 [Bitdoze Astro theme](https://github.com/bitdoze/bitdoze-astro-theme) (Astro 7 +
 Tailwind 4). It is a static site: no database, no PHP, no monthly bill.
 
 ```
-growandfix.com  ->  GitHub (this repo)  ->  Cloudflare Pages  ->  dist/
+growandfix.com  ->  GitHub (this repo)  ->  Cloudflare Workers  ->  dist/
 ```
 
-Every `git push` to `main` triggers a build. Every other branch becomes a free
-preview deployment with its own URL.
+Every `git push` to `main` triggers a build and deploy. Every other branch
+becomes a preview deployment with its own URL.
 
 ---
 
@@ -22,10 +22,11 @@ preview deployment with its own URL.
 | `src/config/social.json` | public social profiles | website only |
 | `src/config/config.json` | contact email + form endpoint | `contact@growandfix.com`, form disabled |
 | `src/styles/global.css` | brand palette | GrowAndFix green `#2f7d32` |
-| `src/content/posts/` | guides and reviews | **waiting for import** |
-| `src/content/pages/` | legal pages | **waiting for import** |
+| `src/content/posts/` | guides and reviews | 12 imported posts |
+| `src/content/pages/` | legal pages | 4 imported pages |
 | `src/content/authors/misho.md` | author profile | Misho (Mihail) |
-| `public/_redirects` | WordPress → Astro 301 map | see section 4 |
+| `worker/index.js` | WordPress → Astro 301 map | see section 4 |
+| `wrangler.jsonc` | Workers static-asset configuration | see section 5 |
 | `astro.config.mjs` | `site` fallback | `https://growandfix.com` |
 
 Brand assets: `src/assets/favicons/growandfix-logo.png` (light) and
@@ -108,7 +109,13 @@ Node must be **22.12.0 or newer** (`.node-version` pins 24.23.0).
 ## 4. URL preservation
 
 Post URLs are preserved exactly through the `slug` frontmatter. The following
-routes changed shape and are handled by `public/_redirects` (301, permanent):
+routes changed shape and are handled by `worker/index.js` (301, permanent):
+
+Workers static assets do not read `_redirects` (that is a Pages-only feature),
+so the redirect map is a small Worker script instead. `wrangler.jsonc` lists
+the legacy paths in `assets.run_worker_first`, which means only those paths
+invoke the Worker — normal page views are served straight from `dist/` and do
+not burn Worker invocations.
 
 | Old WordPress URL | New URL |
 | --- | --- |
@@ -121,8 +128,15 @@ routes changed shape and are handled by `public/_redirects` (301, permanent):
 | `/author/<slug>/` | `/authors/<slug>/` |
 | `/guides/` | `/blog/` |
 | `/feed/` | `/rss.xml` |
-| `/sitemap.xml` | `/sitemap-index.xml` |
+| `/sitemap.xml`, `/post-sitemap.xml`, `/page-sitemap.xml`, `/category-sitemap.xml`, `/author-sitemap.xml` | `/sitemap-index.xml` |
 | `/wp-admin/*`, `/wp-login.php` | `/` |
+| `/wp-json/*`, `/xmlrpc.php` | `404` |
+
+Pagination and category sub-paths are carried across, so
+`/category/home-diy/page/2/` lands on `/categories/home-and-diy/page/2/`.
+
+`tests/redirects.test.ts` locks the map down; `npm test` fails if a rule
+regresses.
 
 After going live, spot-check with:
 
@@ -135,22 +149,24 @@ You want `301` for the first and `200` for the second.
 
 ---
 
-## 5. Deploy to Cloudflare Pages
+## 5. Deploy to Cloudflare Workers
 
-1. ~~GitHub: create an empty repo named `growandfix-blog`~~ — **done**:
+The site deploys as a **Worker with static assets**. Cloudflare Pages is legacy
+for new projects, so this uses Workers Builds instead.
+
+1. ~~Create the GitHub repo~~ — **done**:
    https://github.com/tanasamihail/growandfix-blog
 2. ~~Push this repo~~ — **done**, `main` is up to date (see section 6).
 3. Cloudflare dashboard → **Workers & Pages** → **Create application** →
-   **Pages** → **Connect to Git**.
-4. Pick the repo (`tanasamihail/growandfix-blog`). Settings:
+   **Import a Git repository** → pick `tanasamihail/growandfix-blog`.
+4. Settings:
 
    | Setting | Value |
    | --- | --- |
-   | Project name | `growandfix` |
+   | Worker name | `growandfix-blog` (must match `name` in `wrangler.jsonc`) |
    | Production branch | `main` |
-   | Framework preset | `Astro` |
    | Build command | `npm run build` |
-   | Build output directory | `dist` |
+   | Deploy command | `npx wrangler deploy` |
    | Node version | automatic from `.node-version` (24) |
 
 5. **Environment variables** (Production *and* Preview):
@@ -161,12 +177,43 @@ You want `301` for the first and `200` for the second.
    ```
 
    `SITE_URL` is what makes canonical URLs, Open Graph tags, the RSS feed and
-   the sitemap point at your domain instead of `*.pages.dev`.
+   the sitemap point at your domain instead of `*.workers.dev`.
 
-6. **Save and Deploy.** You get `https://growandfix.pages.dev`.
+6. **Save and Deploy.** You get `https://growandfix-blog.<account>.workers.dev`.
 
-Do not switch a Git-connected project to Direct Upload later; Cloudflare does
-not allow it.
+### How the Worker is configured
+
+`wrangler.jsonc` is the source of truth. It tells Wrangler to upload `dist/`
+as static assets and to route a fixed list of legacy paths through
+`worker/index.js`:
+
+| Key | Purpose |
+| --- | --- |
+| `name` | Worker name; must match the Cloudflare project |
+| `main` | `./worker/index.js` — the redirect script |
+| `assets.directory` | `./dist` — what `npm run build` produces |
+| `assets.binding` | `ASSETS`, used by the script to fall through to static files |
+| `assets.not_found_handling` | `404-page` serves the themed `404.html` |
+| `assets.html_handling` | `auto-trailing-slash` keeps `/post/` URLs as-is |
+| `assets.run_worker_first` | Legacy WordPress paths only, so normal traffic skips the Worker |
+| `observability.enabled` | Live logs in the dashboard |
+
+Because `wrangler.jsonc` is committed, Wrangler skips its auto-configuration
+step. Without it, `wrangler deploy` runs `astro add cloudflare`, which switches
+the project to SSR and fails — that was the first failed deployment.
+
+Do not add `@astrojs/cloudflare` to this project. The site is fully static; the
+adapter would change the output format and break the static asset setup.
+
+Local equivalents:
+
+```bash
+npm run deploy          # build + wrangler deploy
+npm run preview:worker  # build + wrangler dev (real Workers runtime)
+```
+
+`npm run preview` serves `dist/` with Astro's static server and does **not**
+exercise the Worker, so use `preview:worker` when testing redirects.
 
 ---
 
@@ -215,13 +262,13 @@ versions.
 ## 7. Custom domain and DNS cutover
 
 The domain currently resolves to the old host (`web-host.ro`). Do the cutover
-only after the `pages.dev` build passes the checklist in section 8.
+only after the `workers.dev` build passes the checklist in section 8.
 
 1. Cloudflare dashboard → **Add a site** → `growandfix.com` → Free plan.
 2. Cloudflare shows two nameservers. At your domain registrar (or in the
    web-host.ro panel), replace `ns1.web-host.ro` / `ns2.web-host.ro` with the
    Cloudflare pair. Propagation is usually under an hour.
-3. In **Workers & Pages → growandfix → Custom domains**, add
+3. In **Workers & Pages → growandfix-blog → Settings → Domains & Routes**, add
    `growandfix.com` and `www.growandfix.com`. Cloudflare creates the DNS records
    and issues the certificate automatically.
 4. Decide on the canonical host. Recommended: redirect `www` → apex (or the
@@ -237,12 +284,12 @@ Once the new site is verified, take a final export and then cancel the plan.
 
 - [ ] `npm run verify` passes locally
 - [ ] Cloudflare build is green
-- [ ] Homepage, one post, one category page render on `*.pages.dev`
+- [ ] Homepage, one post, one category page render on `*.workers.dev`
 - [ ] Search returns results (`/search/`)
 - [ ] `/rss.xml` and `/sitemap-index.xml` load
 - [ ] A bogus URL shows the themed 404
 - [ ] Redirects return 301 (section 4)
-- [ ] Canonical tag contains `growandfix.com`, not `pages.dev`
+- [ ] Canonical tag contains `growandfix.com`, not `workers.dev`
 - [ ] After DNS cutover: submit `https://growandfix.com/sitemap-index.xml` in
       Google Search Console
 - [ ] Request re-indexing for the top 5 posts

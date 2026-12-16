@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "growandfix-blog",
+  "main": "./worker/index.js",
+  // Set to the date this config was created; bump when using newer APIs.
+  "compatibility_date": "2026-12-16",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    // Astro writes the production site here (`npm run build`).
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Only the legacy WordPress paths reach the Worker script. Every other
+    // request is served straight from the asset manifest, so page views do
+    // not burn Worker invocations.
+    "run_worker_first": [
+      "/category",
+      "/category/*",
+      "/tag",
+      "/tag/*",
+      "/author",
+      "/author/*",
+      "/guides",
+      "/guides/*",
+      "/feed",
+      "/feed/*",
+      "/comments/*",
+      "/wp-admin/*",
+      "/wp-login.php",
+      "/wp-json/*",
+      "/xmlrpc.php",
+      "/sitemap.xml",
+      "/sitemap_index.xml",
+      "/post-sitemap.xml",
+      "/page-sitemap.xml",
+      "/category-sitemap.xml",
+      "/author-sitemap.xml"
+    ]
+  }
+}
