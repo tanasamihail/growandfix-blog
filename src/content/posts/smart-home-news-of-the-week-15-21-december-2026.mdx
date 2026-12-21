@@ -1,0 +1,212 @@
+---
+title: "Smart home news of the week: Shelly resets passwords, Govee fixes a 37-million-device flaw, and Home Assistant patches orjson"
+description: "Smart home news, 15-21 December 2026: Shelly's cloud breach, Govee's patched flaws, Home Assistant orjson patches, Apple Home Collection prices, Google Home automations, Dreame's CES exit, Onvis S4AM and Third Reality's air sensor."
+date: 2026-12-22
+image: "../../assets/images/imported/apple-home-collection-lg-accessories.jpg"
+imageAlt: "Apple Home Collection accessories by LG, including a video doorbell, indoor camera, outdoor camera and smart lock, on a white background"
+authors: ["misho"]
+categories: ["News"]
+tags: ["shelly", "home-assistant", "apple-home"]
+slug: "news/smart-home-news-of-the-week-15-21-december-2026"
+---
+
+<Notice type="success" title="Reader-supported">
+
+GrowAndFix is reader-supported. When you buy through links on this page, I may earn an affiliate commission at no extra cost to you.
+
+</Notice>
+
+Week of 15-21 December 2026. Shelly told cloud users to reset their passwords, Govee patched flaws that exposed about 37 million devices, and Home Assistant moved off orjson.
+
+The seven other stories below cover Apple's full Home Collection price list, a Google Home automation upgrade, Dreame's CES withdrawal, two new Matter devices and a $49.99 Zigbee air sensor. Each item says what it means for your home.
+
+![Apple Home Collection accessories by LG, including a video doorbell, indoor camera, outdoor camera and smart lock, on a white background](../../assets/images/imported/apple-home-collection-lg-accessories.jpg)
+
+*Manufacturer product image: Apple Home Collection accessories made by LG. Photo: Apple Newsroom, 16 December 2026.*
+
+<Tabs>
+
+<Tab name="Shelly breach">
+
+### [Shelly Cloud was breached, so every cloud user must reset a password](https://community.shelly.cloud/announcement/64-%E2%9A%A0%EF%B8%8F-security-notice-security-updates-and-cloud-api-integrations/)
+
+Shelly says an unauthorised third party reached parts of the infrastructure behind Shelly Cloud on 17 December 2026. The intruder accessed backup copies of the account database, which held email addresses, device IP addresses and hashed passwords. Shelly says it found no malicious firmware and no flaw in its device firmware or cloud. It paused firmware updates while it rebuilds the update system.
+
+Shelly Smart Control app version 4.1.15 asks cloud users to change their account password inside the app. A new password creates a new API key, which disconnects existing Cloud API links to Alexa, Google Home, SmartThings and other services. Each link must be reconnected after the change. Users should also check for unfamiliar devices, scenes, shared users or integrations, and treat unexpected messages as potential phishing.
+
+**What it means for you:** if you control Shelly relays or plugs through Shelly Cloud, update the app, change the password inside it, and re-link your voice assistants. Home Assistant's built-in Shelly integration talks to devices on your local network and does not use the cloud account, so it needs no change. A cloud-based community integration does need the new key. Our comparison of the [Shelly Plug S Gen3 and Tapo P110](/smart-home/tapo-p110-vs-shelly-plug-s-gen3/) covers how both work in Home Assistant.
+
+Source: [Shelly community security notice, 18 December 2026](https://community.shelly.cloud/announcement/64-%E2%9A%A0%EF%B8%8F-security-notice-security-updates-and-cloud-api-integrations/); [heise online, 19 December 2026](https://www.heise.de/en/news/Shelly-Cloud-Credentials-reset-after-cyber-incident-11566977.html)
+
+<Button
+  text="Shelly Plug S Gen3 on Amazon"
+  link={"https://www.amazon.com/s?k=Shelly+Plug+S+Gen3&tag=growandfix20-20"}
+  variant="outline"
+  color="blue"
+  size="sm"
+  external={true}
+/>
+
+</Tab>
+
+<Tab name="Govee flaw">
+
+### [Govee fixed cloud flaws that could touch 37 million devices](https://www.forbes.com/sites/paullamkin/2026/12/18/govee-fixes-major-flaws-that-exposed-37-million-smart-home-devices/)
+
+Security researcher Sammy Azdoufal found flaws in the Govee Home app and Govee's cloud infrastructure. Forbes reports that the issues could have affected around 15 million customers and an estimated 37 million devices. The Android app contained a hard-coded signing key, and password-reset weaknesses allowed account takeover. In a demonstration with The Verge, the researcher controlled lights, an electric kettle and a water timer in other people's homes, and accessed location data.
+
+Govee changed its authentication and verification systems and found no evidence that attackers exploited the flaws. Azdoufal received a $26,900 bounty. The fix closes the hole, but the episode shows how much power a cloud account holds over cheap connected appliances.
+
+**What it means for you:** update the Govee Home app and review which devices and integrations still have access. Cloud-only appliances depend on the vendor's security. For lights and plugs that keep working locally, Zigbee or Matter gear limits the blast radius. Our guide to [Zigbee, Wi-Fi and Matter](/smart-home/zigbee-vs-wifi-vs-matter/) explains the trade-offs.
+
+Source: [Forbes, 18 December 2026](https://www.forbes.com/sites/paullamkin/2026/12/18/govee-fixes-major-flaws-that-exposed-37-million-smart-home-devices/); [Android Authority, 17 December 2026](https://androidauthority.com/govee-smart-home-security-vulnerabilities-3747777)
+
+</Tab>
+
+<Tab name="Home Assistant">
+
+### [Home Assistant moves off orjson and restores Link remote access](https://www.smarterhome.guru/story/how-to-patch-the-orjson-flaw-update-home-assistant-supervisor-esphome-and-music-assistant)
+
+Trail of Bits disclosed flaws in the Python JSON library orjson on 10 December 2026. The flaws could allow arbitrary code execution when serializing untrusted data. Open Home Foundation developers moved Home Assistant, Supervisor, ESPHome and Music Assistant to a patched fork called meteorjson. Home Assistant reports no evidence of exploitation in any instance.
+
+The security update has a practical side effect. Nabu Casa turned off Home Assistant Link remote access for every install on 2026.12.1 or older. Local control still works; remote access returns after updating Core to 2026.12.2 or later. The target versions are Supervisor 2026.12.2, ESPHome 2026.11.3 for the Device Builder dashboard and Music Assistant 2.10.16. ESPHome device firmware is not affected. A separate bug-fix release, Core 2026.12.3, arrived on 19 December with fixes for FRITZ!Box, Shelly, ZHA, Z-Wave JS and Matter door locks.
+
+**What it means for you:** back up, then update Core first, confirm Supervisor is current, and update the Music Assistant and ESPHome apps afterwards. Do not reflash ESPHome devices for this one. If Link stays off, Nabu Casa's account page can reconnect it, and the process can take up to 15 minutes. New to Home Assistant? Our guide to the [Home Assistant Installer beta](/news/smart-home-news-of-the-week-14-20-december-2026/) covers the new installation tool.
+
+Source: [SmarterHome.guru, 15 December 2026](https://www.smarterhome.guru/story/how-to-patch-the-orjson-flaw-update-home-assistant-supervisor-esphome-and-music-assistant); [InternetderDinge.blog, 20 December 2026](https://internetderdinge.blog/en/home-assistant-2026-12-3-bug-fixes-fritzbox-shelly/)
+
+</Tab>
+
+<Tab name="Apple Home">
+
+### [Apple Home Collection: every LG accessory is on sale, with US prices](https://www.apple.com/newsroom/2026/12/apple-home-collection-available-starting-today/)
+
+Apple made the full LG range in its Home Collection available on 16 December 2026 in the US and Canada. The list includes the LG Indoor Cam at $199.95, Outdoor Cam at $299.95 and Video Doorbell at $249.95. It also has the Smart Thermostat at $199.95, Floodlight Cam at $399.95, Smart Deadbolt Lock at $349.95, Temperature Sensor at $39.95 and a $24.95 thermostat C-Wire Adapter. Three accessories are also on sale in the UK, while the Floodlight Cam arrives there in early 2027. Schneider Electric's models are not orderable yet.
+
+Apple says one-tap NFC setup needs iOS 27.3 or later. Home app data, including camera footage, is stored end-to-end encrypted in iCloud. CNET published first impressions on 16 December and had not finished its tests. It called the hardware compact and rounded, described setup as close to effortless with a newer iPhone or iPad, and flagged the prices as high next to rivals. The doorbell costs $250, for example, against $100 to $150 for many alternatives.
+
+**What it means for you:** if you run Apple Home and want a thermostat or camera that sets up in one tap, the lineup is finally complete. Check your iPhone software version first, and read final reviews before paying premium prices. Our look at [how Home Assistant handles Thread and Matter](/smart-home/what-is-a-thread-border-router/) is useful if you might move these devices later.
+
+Source: [Apple Newsroom, 16 December 2026](https://www.apple.com/newsroom/2026/12/apple-home-collection-available-starting-today/); [MacRumors, 16 December 2026](https://www.macrumors.com/2026/12/16/apple-home-collection-all-lg-products-available/); [CNET hands-on, 16 December 2026](https://www.cnet.com/home/smart-home/apple-home-collection-hands-on-testing/)
+
+</Tab>
+
+<Tab name="Google Home">
+
+### [Google Home adds conversational automations and better Nest Cam video](https://9to5google.com/2026/12/21/google-home-automations-help-me-create-update)
+
+Google rolled out another Google Home update on 21 December 2026. The main addition is a "Help me create" button in the automation editor. It opens Ask Home on Android and iOS, accepts a natural-language prompt and lets you refine the automation through conversation. Google offers this feature to Google Home Premium subscribers.
+
+Ask Home can also pull in web sources for general questions about weather, sport, local information and news. It reads Google Calendar events, sets reminders and updates notes and lists. Nest Cam and Doorbell owners get more reliable live and recorded video, fewer "Video isn't available yet" errors, faster tile loading and quicker setup on iOS. A separate rollout on 20 December brought clearer Matter icons for doors, windows, gates, blinds and cabinets on Android.
+
+**What it means for you:** the conversational builder lowers the effort of writing automations, but it sits behind Google Home Premium. Check the app store for the update, and keep existing automations as a fallback. If you prefer local automations without a subscription, Home Assistant remains the stronger option. Our guide to [smart plugs for Home Assistant](/smart-home/best-smart-plugs-for-home-assistant-5-picks-that-actually-earn-their-outlet/) is a cheap place to start.
+
+Source: [9to5Google, 21 December 2026](https://9to5google.com/2026/12/21/google-home-automations-help-me-create-update); [TechToday, 20 December 2026](https://techtoday.techotd.in/news/7569/Gadgets-and-Reviews/Smart-Home/December-20-2026/Major-Google-Home-Update-Brings-Matter-Enhancements-and-Gemini-Fixes)
+
+</Tab>
+
+<Tab name="Dreame CES">
+
+### [Dreame pulls out of CES 2027 less than three weeks before the show](https://www.theverge.com/tech/1058720/dreame-cancels-ces-2027-booth-reported-financial-trouble)
+
+Dreame confirmed it will not exhibit at CES 2027, which runs from 6 to 9 January in Las Vegas. The robot vacuum and mower maker cancelled a large Central Hall booth and a press conference. The Verge reported the withdrawal alongside reports of unpaid suppliers and frozen assets. Roborock is expected to take over the Central Hall space, according to industry coverage.
+
+Dreame also owns MOVA and NexLawn, and neither brand is expected to have a main show floor booth. The company still sells vacuums and mowers, but the sudden exit raises questions about support and future models.
+
+**What it means for you:** if you are about to buy a Dreame or MOVA robot vacuum or mower, check the return window and warranty terms carefully. Our guide to the [best robot vacuums for pet hair](/home-diy/best-robot-vacuums-for-pet-hair/) sticks to brands with a longer track record.
+
+Source: [The Verge, 17 December 2026](https://www.theverge.com/tech/1058720/dreame-cancels-ces-2027-booth-reported-financial-trouble); [CNET, 17 December 2026](https://www.cnet.com/tech/dreame-pulls-out-of-ces-2027/)
+
+</Tab>
+
+<Tab name="Onvis plug">
+
+### [Onvis S4AM brings Matter over Thread and energy monitoring to a smart plug](https://9to5mac.com/2026/12/18/onvis-matter-thread-smart-plug-apple-home/)
+
+Onvis launched the S4AM, a Matter over Thread smart plug that reports real-time power in watts and total energy in kilowatt-hours. It joins Apple Home directly and runs locally rather than on Wi-Fi. A Thread border router is required, which for Apple households means a HomePod mini, HomePod or Apple TV 4K with Thread.
+
+Apple Home shows only the live power reading, while the Onvis Home app adds hourly, daily, weekly, monthly and yearly history. Alexa and Google Home support on and off control but show neither energy reading. The plug works with lamps, fans, coffee makers and most appliances that have a physical switch left on. Onvis sells single, double and four packs on Amazon and through its own store.
+
+**What it means for you:** this is a tidy option for Apple Home users who want energy data without a Wi-Fi plug. Check that you own a Thread border router first, and remember that a smart plug only cuts power; it cannot press a button on a coffee maker. If you need a border router, our guide to [Thread border routers](/smart-home/what-is-a-thread-border-router/) lists the common ones.
+
+Source: [9to5Mac, 18 December 2026](https://9to5mac.com/2026/12/18/onvis-matter-thread-smart-plug-apple-home/)
+
+</Tab>
+
+<Tab name="Air sensor">
+
+### [Third Reality's $49.99 Zigbee sensor tracks CO2, VOCs, temperature and humidity](https://www.prweb.com/releases/thirdreality-introduces-smart-air-quality-sensor-for-co-voc-index-temperature-and-humidity-monitoring-302969114.html)
+
+Third Reality announced a plug-in Zigbee 3.0 air quality sensor on 20 December 2026. It measures CO2 from 400 to 5,000 ppm with plus or minus 5 percent accuracy, and a VOC index from 0 to 500. Temperature range is 14 to 140 degrees Fahrenheit, and relative humidity range is 10 to 100 percent. The sensor runs on mains power, so it never needs a battery.
+
+It works with Home Assistant through ZHA or Zigbee2MQTT, plus SmartThings, Aeotec hubs and Homey. A Zigbee hub is required. The sensor costs $49.99 and is available now through Amazon and Third Reality's site. Third Reality's press release linked a German Amazon listing, so US buyers should confirm local stock before ordering.
+
+**What it means for you:** CO2 readings show when a room needs ventilation, and VOC trends can trigger a purifier or exhaust fan. The price undercuts many air quality monitors, provided you already run Zigbee. Our guide to the [best air purifiers for pet hair](/home-diy/best-air-purifiers-for-pet-hair/) explains which purifier features matter when an automation fires.
+
+Source: [Third Reality press release, 20 December 2026](https://www.prweb.com/releases/thirdreality-introduces-smart-air-quality-sensor-for-co-voc-index-temperature-and-humidity-monitoring-302969114.html)
+
+</Tab>
+
+</Tabs>
+
+<Notice type="info" title="Before you update">
+
+Firmware and app updates roll out in stages. Check the release notes for your exact hardware before installing, and back up your Home Assistant configuration first.
+
+</Notice>
+
+## Which story matters most for your setup?
+
+The Shelly password reset affects cloud users today, and the Home Assistant patch affects anyone running Core 2026.12.1 or older. If you use neither, the Govee fix is still a good reminder to review which cloud accounts control appliances in your home. Apple's complete price list matters mainly to iPhone households ready to buy.
+
+The rest of the week points in one direction. Device makers are adding Matter, Thread, local control and energy data, while cloud security incidents keep arriving. Buying hardware that works locally gives you a fallback when a vendor's cloud has a bad week.
+
+## FAQ
+
+<Accordion label="What happened to Shelly Cloud?" group="faq">
+
+Shelly detected unauthorised access to parts of its cloud infrastructure on 17 December 2026. The intruder reached backup copies of the account database, which contained email addresses, device IP addresses and hashed passwords. Shelly says it found no malicious firmware and no flaw in its devices or cloud.
+
+</Accordion>
+
+<Accordion label="What should Shelly Cloud users do now?" group="faq">
+
+Update the Shelly Smart Control app to version 4.1.15 and change the password inside the app, not through an email link. Change the same password anywhere else you used it, then re-link Alexa, Google Home, SmartThings and other Cloud API integrations. Local Home Assistant control needs no change.
+
+</Accordion>
+
+<Accordion label="Did Govee fix the 37-million-device flaw?" group="faq">
+
+Yes. Govee changed its authentication and verification systems after Sammy Azdoufal reported the flaws, and the company says it found no evidence of exploitation. The researcher received a $26,900 bounty. Update the Govee Home app and review connected services.
+
+</Accordion>
+
+<Accordion label="Which Home Assistant versions fix orjson?" group="faq">
+
+Install Home Assistant Core 2026.12.2 or newer, Supervisor 2026.12.2, Music Assistant 2.10.16 and ESPHome 2026.11.3. ESPHome device firmware does not need a reflash. Core 2026.12.3 arrived on 19 December with bug fixes, and Link remote access returns once Core is on 2026.12.2 or later.
+
+</Accordion>
+
+<Accordion label="How much do Apple Home Collection devices cost?" group="faq">
+
+In the US, the LG Indoor Cam is $199.95, the Outdoor Cam is $299.95 and the Video Doorbell is $249.95. The Smart Thermostat is $199.95, the Floodlight Cam is $399.95, the Smart Deadbolt Lock is $349.95 and the Temperature Sensor is $39.95. The C-Wire Adapter costs $24.95. Prices were checked on 16 December 2026.
+
+</Accordion>
+
+<Accordion label="What is Google Home's Help me create feature?" group="faq">
+
+It is a button in the Google Home automation editor that opens Ask Home and lets you describe an automation in natural language. Google says you can refine it through conversation. The feature is available to Google Home Premium subscribers and arrived in the 21 December update.
+
+</Accordion>
+
+<Accordion label="Why did Dreame leave CES 2027?" group="faq">
+
+Dreame confirmed it will not exhibit at CES 2027, cancelling a large Central Hall booth and a press conference. The Verge reported the withdrawal alongside reports of unpaid suppliers and frozen assets. Dreame has not published a detailed explanation, and its MOVA and NexLawn brands are also skipping main floor booths.
+
+</Accordion>
+
+<Accordion label="What does the Onvis S4AM need to work?" group="faq">
+
+It needs a Thread border router, such as a HomePod mini, HomePod or Apple TV 4K with Thread, plus the Onvis Home app for energy history. Apple Home shows only live watts, and Alexa and Google Home show neither energy reading. The plugged-in appliance needs a physical switch left on.
+
+</Accordion>
