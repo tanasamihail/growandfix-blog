@@ -1,0 +1,153 @@
+---
+title: "Matter 1.5 and 1.6: what works at home in December 2026"
+meta_title: "Matter 1.5 and 1.6: what works at home in December 2026"
+description: "Matter 1.5 added cameras, closures, soil sensors and energy tariffs. Matter 1.6 adds NFC commissioning, Joint Fabric and thermostat suggestions. What works now, checked 23 December 2026."
+date: 2026-12-24
+image: "../../assets/images/imported/matter-smart-home-devices-smartphone-pexels-27523128.jpg"
+imageAlt: "White smart home camera, light bulbs, speaker and a hand holding a phone on a pale surface"
+imageFit: "cover"
+authors: ["misho"]
+categories: ["Smart Home"]
+tags: ["matter", "thread", "nfc-commissioning"]
+slug: "smart-home/matter-1-5-and-1-6-what-works-at-home"
+draft: false
+---
+
+Matter 1.5 added cameras, closures, soil sensors and energy tariffs in November 2025. Matter 1.6, released on 17 June 2026, adds NFC commissioning, Joint Fabric and thermostat suggestions, but your app decides which features appear.
+
+This explainer is based on the Connectivity Standards Alliance releases and named reports checked on 23 December 2026. No device was supplied for testing, and this is not a hands-on review. The cover photo is an illustrative Pexels image by Jakub Zerdzicki.
+
+| Release | New in the spec | What it changes at home |
+| --- | --- | --- |
+| Matter 1.5, 20 November 2025 | Cameras, closures, soil sensors, energy tariffs | More device types join Matter; each app must support them |
+| Matter 1.6, 17 June 2026 | NFC commissioning, Joint Fabric, thermostat suggestions | Setup and sharing improve when device and app support them |
+
+## What did Matter 1.5 add?
+
+Matter 1.5 brought four areas into the standard: cameras, closures, soil sensors and energy management. The Connectivity Standards Alliance published it on 20 November 2025.
+
+- **Cameras.** The standard now covers indoor and outdoor cameras, video doorbells and intercoms. Live video and two-way audio use WebRTC. The spec also defines pan-tilt-zoom controls, detection and privacy zones, and local or cloud recording options.
+- **Closures.** One model covers shades, drapes, awnings, gates and garage doors. It describes sliding, rotating and opening motion, plus single or dual panels. The aim is consistent control and position reporting across apps.
+- **Soil sensors.** These measure moisture and, optionally, temperature. Combined with a Matter water valve or irrigation system, they can trigger watering when the soil dries out.
+- **Energy management.** An electrical energy tariff device type shares real-time and forecast pricing, tariff and carbon data. Smart metering also gains time-varying tariffs and historical data. EV charging adds certified state-of-charge and bidirectional charging reports.
+- **TCP transport.** Matter 1.5 supports TCP for large messages. That helps bandwidth-heavy devices such as cameras, plus tasks such as firmware updates and image transfer.
+
+The Alliance says the new device types are ready to implement and certify. That covers the specification, not the app on your phone.
+
+## What did Matter 1.6 change?
+
+Matter 1.6 adds no new device types. The 17 June 2026 release focuses on setup, sharing devices between ecosystems, thermostat control and core platform behaviour.
+
+- **NFC commissioning.** Matter 1.6 lets a device complete commissioning over bi-directional NFC before it has full power. Matter 1.4.1 placed setup data in an NFC tag but still used Bluetooth LE for the exchange. Now the full exchange can run over NFC. A bulb can be configured before it goes into a ceiling fixture. An in-wall switch can be set up before mains power reaches it.
+- **Joint Fabric.** Enhanced Multi-Admin in Matter 1.4 shared device access between separate ecosystem fabrics. Joint Fabric lets several user-authorized controllers co-administer one shared network through a central datastore. Admins can be added or removed independently of the devices. It counts as one fabric toward a device's capacity, so the device can still join normal ecosystem fabrics too.
+- **Thermostat suggestions.** A platform sends a time-bound suggestion tied to a thermostat preset instead of a direct command. The thermostat checks it against user preferences and current conditions. It can defer after a manual adjustment. When it ignores a suggestion, it returns a standard explanation to the user and the platform.
+- **Core changes.** Devices can report capabilities and operational limits in a standard format. Security sensors can share event history. Smoke and CO alarms can report when they have been removed from their mount. Partitioned certificate revocation lists let security lists update in smaller pieces.
+
+The Alliance says device makers and ecosystems add these features on their own timelines. A release date is the start of that work, not the finish line.
+
+## Which Matter 1.5 and 1.6 features work in home apps now?
+
+Support depends on the app and the exact device model. Two products can both carry a Matter badge and still expose different feature sets.
+
+| Feature | What named reports say as of 23 December 2026 | Check before buying |
+| --- | --- | --- |
+| Matter cameras | SmartThings and Home Assistant (2026.11) reported live; Apple Home, Google Home and Alexa listed as committed but not confirmed live in a 4 December 2026 report | Search the exact model in the CSA certified list and check your app release notes |
+| Closures, soil sensors, energy tariffs | Device types defined in Matter 1.5; product and app support varies by model | Confirm the model is certified and your hub shows the controls you need |
+| Setup over NFC | Defined in Matter 1.6; needs an NFC phone, a certified device and app support | Ask the maker whether that model supports NFC setup today |
+| Joint Fabric | Defined in Matter 1.6; needs several controllers that support Joint Fabric | Treat it as a bonus until your platforms list it |
+| Thermostat suggestions | Defined in Matter 1.6; needs a platform and thermostat that implement suggestions | Check which presets and reasons the thermostat supports |
+
+The camera row relies on a 4 December 2026 report from Worm Pop Labs, checked on 23 December 2026. That report names the Aqara Camera Hub G350 as the first Matter-certified camera and says it went on sale in March 2026. It lists the Tapo C260, C560WS and C660 Kit as announced but waiting on firmware. Those product lists change often, so verify the model you plan to buy.
+
+The same report says Apple Home, Google Home and Alexa had committed to Matter camera support but had not switched it on in the sources it checked. Check your own app before you buy a camera for Matter alone. If you use Home Assistant, its 2026.11 release added live view and snapshots, with two-way talk as a Labs preview.
+
+## What did the patch releases fix?
+
+Matter 1.5.1 arrived in March 2026 with fixes for camera features such as multi-stream video. Matter 1.6.1 followed in September 2026 and had started reaching the first platforms by December 2026, according to a 9 December 2026 review by Smart Mimar.
+
+Patch releases matter because they change what certified hardware can do. A camera certified under 1.5 may gain fixes through 1.5.1. A platform may list support for 1.6.1 before it lists every 1.6 feature. Read the release number in the app notes, not only on the box.
+
+![Smartphone surrounded by smart home devices on a grey background](../../assets/images/imported/a-sleek-smartphone-with-modern-smart-home-devices-on-a-minimalist-gray-background.-22307556-1024x677.jpg)
+
+*Illustrative photo: smartphone and smart home devices on a grey background. Photo: Jakub Zerdzicki / Pexels.*
+
+## How do you check a Matter device before buying?
+
+Use this checklist on the product page and in your own app. It takes a few minutes and avoids paying for a feature that is still on a roadmap.
+
+1. **Search the CSA certified product list.** Find the exact model number. A Matter logo or the word compatible is weaker than a certification entry for that model.
+2. **Check your own app or hub.** Open its release notes and look for the device type. For cameras, search for Matter camera support in Apple Home, Google Home, Alexa, SmartThings or Home Assistant.
+3. **Confirm the transport.** Matter cameras stream over Wi-Fi or Ethernet because Thread lacks the bandwidth for video. Most battery-powered sensors use Thread and need a border router. Our guide to [Thread border routers](/smart-home/what-is-a-thread-border-router/) explains the common ones.
+4. **Check the device type you need.** A certified smart plug does not promise energy tariff support. A certified thermostat does not promise Thermostat Suggestions. Look for the specific feature in the spec sheet or the maker's app notes.
+5. **Keep a local fallback.** For cameras, local recording and open streams such as RTSP or ONVIF keep video usable if an app changes. Our guide to [Tapo cameras in Home Assistant with ONVIF](/smart-home/tapo-cameras-home-assistant-onvif/) shows one local route.
+6. **Buy what works today.** Treat a specification feature as a bonus if an update arrives. Do not buy a device because a future release might unlock it.
+
+The Alliance's own advice points the same way. Its Matter 1.6 announcement says the path from specification to products in users' hands will vary by company and product type.
+
+## What does this mean for older devices and 2027?
+
+Older Matter devices do not change protocol version on their own. They keep working with the features they already support. A firmware update may add a feature if the hardware can handle it. It cannot add an NFC radio, a camera sensor or a Thread radio that the device does not have.
+
+For new purchases, Matter still does most of its work behind the scenes. It makes it easier to move a device between apps or control it from two ecosystems. The device type and the app support decide what you can actually do.
+
+Smart Mimar's 9 December 2026 guide makes a practical point about planning. Run Ethernet or PoE to camera spots, put power at window heads for curtains, and choose a sensible place for the hub and border router. Wired power and network last longer than any Matter version. If you are choosing between protocols for a new device, our comparison of [Zigbee, Wi-Fi and Matter](/smart-home/zigbee-vs-wifi-vs-matter/) covers the trade-offs.
+
+Our guide to [smart radiator thermostats](/smart-home/smart-radiator-thermostats-explained/) is useful if thermostat suggestions sound appealing. The feature still needs a thermostat and a platform that support it.
+
+## Sources
+
+- Connectivity Standards Alliance, [Matter 1.5 press release](https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/), published 20 November 2025, checked 23 December 2026.
+- Connectivity Standards Alliance, [Matter 1.6 press release](https://csa-iot.org/newsroom/matter-1-6-enables-more-intuitive-setup-multi-ecosystem-experiences-and-context-driven-control), published 17 June 2026, checked 23 December 2026.
+- Smart Mimar, [Matter at the end of 2026](https://smartmimar.com/en/blog/matter-at-the-end-of-2026/), published 9 December 2026, checked 23 December 2026.
+- Worm Pop Labs, [Matter 1.5 cameras: which apps and cameras work in 2026](https://wormpoplabs.com/blogs/guides/matter-cameras-what-works-2026), published 4 December 2026, checked 23 December 2026.
+- Pexels photo credits: Jakub Zerdzicki, [smart home devices and phone](https://www.pexels.com/photo/smart-home-devices-mobile-phone-screen-mockup-27523128/) and [smartphone with smart home devices](https://www.pexels.com/photo/22307556/), checked 23 December 2026.
+
+## FAQ
+
+<Accordion label="Which release added cameras and soil sensors to Matter?" group="faq">
+
+Matter 1.5 added cameras, closures, soil sensors and energy tariffs on 20 November 2025. Matter 1.5.1 followed in March 2026 with camera fixes such as multi-stream video.
+
+</Accordion>
+
+<Accordion label="Does Matter 1.6 add any new device types?" group="faq">
+
+No. Matter 1.6, released on 17 June 2026, focuses on NFC commissioning, Joint Fabric, thermostat suggestions and core changes. The 1.6.1 patch arrived in September 2026.
+
+</Accordion>
+
+<Accordion label="What can NFC commissioning do before a device has power?" group="faq">
+
+Matter 1.6 allows a device to complete commissioning over bi-directional NFC before it has full power. A bulb can be configured before it goes into a ceiling fixture, and an in-wall switch before mains power arrives.
+
+</Accordion>
+
+<Accordion label="How many fabrics does Joint Fabric use?" group="faq">
+
+Joint Fabric counts as one fabric toward a device's capacity. Several authorized controllers share one network through a central datastore, and the device can still join traditional ecosystem fabrics.
+
+</Accordion>
+
+<Accordion label="Does a thermostat have to follow a Matter 1.6 suggestion?" group="faq">
+
+No. The thermostat evaluates a time-bound suggestion against user preferences and current conditions. It can defer after a manual adjustment and returns a standard explanation when it declines.
+
+</Accordion>
+
+<Accordion label="Can every smart home app show Matter 1.5 camera video?" group="faq">
+
+No. A 4 December 2026 report listed SmartThings and Home Assistant as live, while Apple Home, Google Home and Alexa were committed but not confirmed live. Check your app release notes before buying.
+
+</Accordion>
+
+<Accordion label="Do Matter cameras use Thread for video?" group="faq">
+
+Matter cameras stream over Wi-Fi or Ethernet because Thread lacks the bandwidth for video. A camera can still act as a Thread border router for other devices, as the Aqara Camera Hub G350 does in the 4 December 2026 report.
+
+</Accordion>
+
+<Accordion label="Where can you verify that a product is certified?" group="faq">
+
+Search the exact model in the Connectivity Standards Alliance certified product list. Also check your app release notes for the device type or feature you need.
+
+</Accordion>
