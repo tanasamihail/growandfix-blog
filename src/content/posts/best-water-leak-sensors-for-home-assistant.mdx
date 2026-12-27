@@ -1,0 +1,156 @@
+---
+title: "Best water leak sensors for Home Assistant: 5 picks that warn before the floor is wet"
+meta_title: "Best water leak sensors for Home Assistant: 5 picks that warn before the floor is wet"
+description: "Five water leak sensors compared for Home Assistant: Aqara Water Leak Sensor T1, ThirdReality Smart Water Leak Sensor, Zooz ZSE42 800LR, Shelly Flood S Gen4 and YoLink Water Leak Sensor 4, with protocols, prices and trade-offs checked 27 December 2026."
+date: 2026-12-29
+image: "../../assets/images/imported/aqara-water-leak-sensor-t1.jpg"
+imageAlt: "Aqara Water Leak Sensor T1, a small white square leak detector with two metal probe dots on the bottom"
+authors: ["misho"]
+categories: ["Smart Home"]
+tags: ["water-leak-sensor", "home-assistant", "zigbee"]
+slug: "smart-home/best-water-leak-sensors-for-home-assistant"
+---
+
+<Notice type="success" title="Reader-supported">
+
+GrowAndFix is reader-supported. When you buy through links on this page, I may earn an affiliate commission at no extra cost to you.
+
+</Notice>
+
+The [Aqara Water Leak Sensor T1](https://www.amazon.com/s?k=Aqara+Water+Leak+Sensor+T1&tag=growandfix20-20) is the best water leak sensor for most Home Assistant homes at $20.99. It is small, uses Zigbee 3.0 and reports locally through a Zigbee coordinator. The ThirdReality Smart Water Leak Sensor is the louder budget pick at $16.49.
+
+This is a research guide, not a hands-on test. I compared official specification pages, manufacturer stores and Amazon listings on 27 December 2026. Prices change often, so treat every figure here as a snapshot of that date.
+
+![Aqara Water Leak Sensor T1 product photo](../../assets/images/imported/aqara-water-leak-sensor-t1.jpg)
+
+*Manufacturer product image: Aqara Water Leak Sensor T1. Photo: Aqara, checked 27 December 2026.*
+
+## Quick comparison
+
+| Model | Best for | Protocol | Power | Price checked 27 Dec 2026 |
+| --- | --- | --- | --- | --- |
+| [Aqara Water Leak Sensor T1](https://www.amazon.com/s?k=Aqara+Water+Leak+Sensor+T1&tag=growandfix20-20) | Best overall | Zigbee 3.0 | CR2032 | $20.99 at Amazon |
+| [ThirdReality Smart Water Leak Sensor](https://www.amazon.com/s?k=ThirdReality+Water+Leak+Sensor&tag=growandfix20-20) | Best loud local alarm | Zigbee | 2 x AAA | $16.49 at ThirdReality, regular $20.99 |
+| [Zooz 800 Series ZSE42 800LR](https://www.amazon.com/s?k=Zooz+ZSE42+800LR&tag=growandfix20-20) | Best Z-Wave model | Z-Wave 800 Long Range | CR2450 | $25.95 at The Smartest House |
+| [Shelly Flood S Gen4](https://www.amazon.com/s?k=Shelly+Flood+S+Gen4&tag=growandfix20-20) | Best multi-protocol sensor | Wi-Fi 6, Zigbee, Bluetooth, Matter | CR123A | $27.99 at Shelly US |
+| [YoLink Water Leak Sensor 4](https://www.amazon.com/s?k=YoLink+Water+Leak+Sensor+4&tag=growandfix20-20) | Best for long range and outbuildings | LoRa | 2 x AAA | $179.99 for 10 at YoLink, regular $239.99 |
+
+## Which water leak sensor works best with Home Assistant?
+
+Zigbee and Z-Wave sensors are the simplest choice when you already run a Zigbee coordinator or Z-Wave JS on Home Assistant. Wi-Fi and LoRa models can work well too, but check whether the integration runs locally and whether a vendor hub is required.
+
+All five sensors here detect water on a floor or under an appliance. They differ in the alarm they make, the radio they use and the battery they need. The right pick depends on where the sensor goes and what happens when the internet goes down.
+
+## 1. Aqara Water Leak Sensor T1: best overall
+
+The Aqara Water Leak Sensor T1 is a small white puck with two metal sensing dots on the bottom. Its official specifications list Zigbee 3.0, a CR2032 battery, dimensions of 50 x 50 x 15 mm and an operating range of 0 to 55 degrees Celsius. It also lists 0 to 100 percent relative humidity.
+
+The T1 sells for $20.99 on Amazon and was an Amazon Overall Pick when checked on 27 December 2026. Amazon also listed a three-pack at $54.99 and a four-pack at $69.99. The Amazon listing says the Aqara hub is required for app alerts. In Home Assistant, the sensor pairs directly with a Zigbee coordinator through ZHA or Zigbee2MQTT, so the Aqara app hub is not part of that path.
+
+The T1 is the easiest sensor to place under a dishwasher, sink cabinet or washing machine because it is small and battery-powered. It has no extension cable, so it covers the spot where it sits rather than a long pipe run. It also lacks a loud built-in siren. That is fine if you want Home Assistant notifications, but the ThirdReality model is the better pick when you want an alarm to sound in the basement.
+
+**Verdict:** best for Home Assistant users who already run Zigbee and want a low-cost sensor that reports locally. Buy a few for the kitchen, laundry and water heater. Skip it if you need a built-in siren or a rope probe.
+
+## 2. ThirdReality Smart Water Leak Sensor: best loud local alarm
+
+![ThirdReality Smart Water Leak Sensor with a 120 dB alarm](../../assets/images/imported/third-reality-water-leak-sensor.png)
+
+*Manufacturer product image: ThirdReality Smart Water Leak Sensor. Photo: ThirdReality, checked 27 December 2026.*
+
+ThirdReality's Zigbee water leak sensor has a 120 dB alarm built in. The company says the sensor can still sound that alarm when the internet is off. It uses two AAA batteries and claims up to three years of battery life, with batteries included in the box.
+
+ThirdReality sells the sensor for $16.49 on its own store, down from a regular price of $20.99, checked 27 December 2026. The listing names Home Assistant and compatible Zigbee hubs such as SmartThings and Aeotec. With Home Assistant, pair it with ZHA or Zigbee2MQTT and use the alarm as a local warning at the leak.
+
+The sensor sends app notifications through ThirdReality's own app when paired with a ThirdReality hub or smart speaker. It also supports OTA updates. The trade-off is size and features. It is a compact floor puck without an extension probe or an external water rope. For a basement water heater or a sump pit, its 120 dB alarm is the reason to pick it over the quieter Aqara T1.
+
+**Verdict:** best for a boiler room, basement or laundry area where a loud local alarm matters. Skip it if you want one small sensor with a long probe for a tight pipe run.
+
+## 3. Zooz 800 Series Z-Wave Long Range XS Water Leak Sensor ZSE42 800LR: best Z-Wave model
+
+![Zooz ZSE42 800LR XS Water Leak Sensor, a tiny white sensor](../../assets/images/imported/zooz-zse42-water-leak-sensor.png)
+
+*Manufacturer product image: Zooz ZSE42 800LR XS Water Leak Sensor. Photo: The Smartest House, checked 27 December 2026.*
+
+The Zooz ZSE42 800LR is the pick for a Home Assistant home built on Z-Wave. It uses the 800 series Z-Wave chip and supports Z-Wave Long Range for up to 1,300 feet when the hub supports Long Range. Standard range is listed at up to 130 feet line of sight.
+
+The sensor is small enough to slide under an appliance. Its listed dimensions are 2.4 x 1.4 x 0.4 inches, and it is rated IP66 for dust and water jets. It uses one CR2450 battery. Zooz recommends Energizer, Panasonic or Maxell cells and warns against Duracell because of the bitter coating on those batteries. The operating range is 32 to 104 degrees Fahrenheit.
+
+The Smartest House lists the ZSE42 800LR at $25.95 with 222 reviews and a five-year warranty. The product page says it works with Home Assistant through Z-Wave JS. It also supports S2 security and SmartStart. It does not work with Ring alarm systems, and the page notes that some alarm panels are not supported.
+
+**Verdict:** best for Z-Wave users who want a tiny IP66 sensor under a sink or behind a toilet. Skip it if your Home Assistant setup has no Z-Wave controller.
+
+## 4. Shelly Flood S Gen4: best multi-protocol sensor
+
+![Shelly Flood S Gen4 water leak sensor with stainless steel sensing pads](../../assets/images/imported/shelly-flood-s-gen4.png)
+
+*Manufacturer product image: Shelly Flood S Gen4. Photo: Shelly, checked 27 December 2026.*
+
+The Shelly Flood S Gen4 is the most flexible sensor here. It connects through Wi-Fi 6, Bluetooth 5 LE and Zigbee 3.0. It also supports Matter over Wi-Fi. Shelly says it integrates with Home Assistant, and the product page lists a built-in buzzer with three alarm profiles.
+
+Its big feature is the large-surface stainless-steel triple pad. Shelly says it can detect clean or low-conductivity water such as air-conditioning condensate or distilled water. Most leak sensors need water to conduct enough current between two contacts. If your risk is a condensate line or an RO filter drip, that feature is worth the extra cost.
+
+The Flood S Gen4 is IP67 rated and uses one CR123A battery with up to two years of claimed battery life. It has Flood and Rain modes and measures close to a small puck, so it fits under a dishwasher or in a cabinet. Shelly's US store listed it at $27.99 on 27 December 2026.
+
+One note for Home Assistant users: pick the connection method you will actually use. The sensor can join through the Shelly integration or through Matter. You do not need to enable every radio. Pick one path and keep the firmware updated.
+
+**Verdict:** best for drains, air conditioners and mixed smart home setups where clean water or Matter support matters. Skip it if you want the longest battery life or do not have a 2.4 GHz Wi-Fi network at the sensor location.
+
+## 5. YoLink Water Leak Sensor 4: best for long range and outbuildings
+
+![YoLink Water Leak Sensor 4 water leak detectors on a white background](../../assets/images/imported/yolink-water-leak-sensor-4.webp)
+
+*Manufacturer product image: YoLink Water Leak Sensor 4. Photo: YoLink, checked 27 December 2026.*
+
+The YoLink Water Leak Sensor 4 uses LoRa, a low-power radio that reaches much farther than Zigbee or Wi-Fi. YoLink rates the system at up to a quarter mile in open air with a hub. That makes it useful for a detached garage, a shed or a guest house where Zigbee cannot reach.
+
+The sensor has top and bottom electrodes, so it catches drips from above as well as pooling water below. It includes a 105 dB sounder and a configurable low-temperature warning for freeze risk. The official product page lists two AAA non-rechargeable batteries, an IP66 rating, dimensions of 62 x 62 x 28 mm and an operating range of 0 to 50 degrees Celsius.
+
+YoLink's store listed a 10-pack for $179.99 on 27 December 2026, reduced from $239.99. A hub is required for app alerts and full functionality. That hub adds cost, and the cloud connection means your alerts depend on YoLink's service. The local 105 dB alarm still sounds when a sensor detects water.
+
+**Verdict:** best for large properties and detached buildings where radio range matters more than a small footprint. Skip it for a single apartment sink, where a $16 to $21 Zigbee sensor is simpler.
+
+## Where should water leak sensors go?
+
+Place a sensor wherever a slow leak would go unnoticed for hours. Start under the kitchen sink, behind the dishwasher and next to the washing machine. Add sensors at the base of the water heater, under bathroom vanities and near a sump pump. If you have a finished basement, put one near the floor drain and one under the water heater pan.
+
+A sensor on the floor only detects water after it reaches that spot. For a pipe that runs inside a wall or cabinet, a rope probe or an extension cable helps. The YoLink Water Leak Sensor 6 uses an 11.5-foot sensing rope, which is a different product from the Sensor 4 here. Check the product listing carefully before you buy.
+
+Winter adds a second risk: a pipe that freezes and then splits as it thaws. My checklist on [how to keep pipes from freezing](/home-diy/how-to-keep-pipes-from-freezing/) covers insulation, drip taps and garage doors. Pair it with one sensor per risk area instead of putting all your trust in one alarm.
+
+## How do you test a leak sensor?
+
+Test each sensor by touching both probes with a damp cloth or a wet finger. In Home Assistant, watch the binary sensor state change to wet. Then dry the probe and confirm it returns to dry. Do this test every few months and after replacing a battery.
+
+Set up a notification that reaches your phone when the sensor is wet and when its battery is low. If you have a smart water valve, you can add an automation that closes the valve when a sensor triggers. Zooz's product page names that workflow as a use for the ZSE42. Only automate a valve that is designed for the job, and test the automation before relying on it.
+
+Keep the sensor out of standing water for long periods unless the manufacturer allows it. Wipe away dust and mineral buildup around the probes. Replace batteries on the schedule the brand recommends rather than waiting for a low battery warning, because a leak sensor that dies quietly is worse than no sensor at all.
+
+## FAQ
+
+<Accordion label="Which water leak sensor is best for Home Assistant?" group="faq">
+The Aqara Water Leak Sensor T1 is the best overall pick at $20.99. It uses Zigbee 3.0, a CR2032 battery and a 50 x 50 x 15 mm case, and it pairs with ZHA or Zigbee2MQTT through a Zigbee coordinator.
+</Accordion>
+
+<Accordion label="Do I need an Aqara hub for the Water Leak Sensor T1?" group="faq">
+The Amazon listing says the Aqara hub is required for app notifications and smart home automation. In Home Assistant, a Zigbee coordinator handles the connection instead. The Aqara hub is not needed for a ZHA or Zigbee2MQTT setup.
+</Accordion>
+
+<Accordion label="How long do water leak sensor batteries last?" group="faq">
+It depends on the model and update rate. ThirdReality claims up to three years on two AAA batteries. Shelly claims up to two years on a CR123A battery, and YoLink rates its two AAA setup at up to five years. Aqara lists a CR2032 battery but does not give a single runtime on its specification page.
+</Accordion>
+
+<Accordion label="Can a water leak sensor turn off the water?" group="faq">
+A sensor only detects water and sends a signal. To shut off a valve, pair it with a compatible motorized valve controller and an automation. Zooz says its ZSE42 can trigger a Z-Wave valve actuator, and a test cycle matters before you trust it.
+</Accordion>
+
+<Accordion label="What is the difference between IP66 and IP67?" group="faq">
+IP66 means the enclosure is dust-tight and protected against strong water jets. IP67 adds protection against temporary immersion in water. The Zooz ZSE42 is rated IP66, the YoLink Sensor 4 is rated IP66, and the Shelly Flood S Gen4 is rated IP67.
+</Accordion>
+
+<Accordion label="Do these sensors work without internet?" group="faq">
+Zigbee and Z-Wave sensors report to Home Assistant on your local network, so local automations keep running when the internet drops. YoLink needs its hub and cloud connection for phone alerts. The ThirdReality sensor has a 120 dB local alarm that the company says works with the internet off.
+</Accordion>
+
+<Accordion label="Which leak sensor is cheapest?" group="faq">
+ThirdReality listed its Smart Water Leak Sensor at $16.49 on 27 December 2026, down from $20.99. The Aqara T1 was $20.99 on Amazon, and the Zooz ZSE42 800LR was $25.95 at The Smartest House.
+</Accordion>

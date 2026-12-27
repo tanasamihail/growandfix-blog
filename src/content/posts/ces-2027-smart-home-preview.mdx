@@ -1,0 +1,130 @@
+---
+title: "CES 2027 smart home preview: local hubs and Matter over Thread devices to watch"
+meta_title: "CES 2027 smart home preview: local hubs and Matter over Thread devices to watch"
+description: "CES 2027 smart home preview: ThirdReality's Matter over Thread lineup, SwitchBot's Lock Vision UWB, Aqara's six new products, the Roomba Max 875 Combo and Yarbo M Series, checked 27 December 2026."
+date: 2026-12-28
+image: "../../assets/images/imported/aqara-ces-2027-products.png"
+imageAlt: "Aqara CES 2027 preview image showing smart home cameras, locks and sensors"
+authors: ["misho"]
+categories: ["News"]
+tags: ["ces-2027", "matter", "home-assistant"]
+slug: "news/ces-2027-smart-home-preview"
+---
+
+CES 2027 runs from 6 to 9 January 2027 in Las Vegas. The smart home announcements already confirmed include ThirdReality's Matter over Thread sensors, SwitchBot's Lock Vision UWB lock, Aqara's six new products and the Roomba Max 875 Combo.
+
+Most of these devices still lack prices and release dates. This preview covers only what the companies and CES have published as of 27 December 2026. Where a claim comes from the manufacturer, I say so.
+
+![Aqara CES 2027 preview image with cameras, locks and sensors](../../assets/images/imported/aqara-ces-2027-products.png)
+
+*Manufacturer preview image: Aqara's CES 2027 product lineup. Photo: Aqara, checked 27 December 2026.*
+
+## What is confirmed for CES 2027?
+
+CES 2027 runs 6 to 9 January 2027 in Las Vegas, according to the Consumer Technology Association. The show is a launch stage for smart home hardware, and several companies have published pre-show announcements during the last week of December 2026.
+
+The latest announcement comes from ThirdReality, which detailed its CES lineup on 23 and 25 December 2026. SwitchBot announced its Lock Vision UWB earlier in December. Aqara has opened a CES 2027 page, and CES has listed Innovation Awards honorees including the Roomba Max 875 Combo and the Yarbo M Series.
+
+| Company | Product or range | Status shown for CES 2027 | Price and release date |
+| --- | --- | --- | --- |
+| ThirdReality | Six Matter over Thread devices, three Matter over Wi-Fi devices, two Gen 3 hubs | Announced 23 and 25 December 2026 | Not announced |
+| SwitchBot | Lock Vision UWB | Announced 15 December 2026 | Not announced |
+| Aqara | Six new cameras, locks and sensors | Teased 17 December 2026 | Not announced |
+| iRobot | Roomba Max 875 Combo and AutoWash Dock | CES 2027 Innovation Award honoree | $799.99 at iRobot, reduced from $1,199.99 on 27 December 2026 |
+| Yarbo | M Series modular yard robot | CES 2027 Innovation Award honoree | Not checked for this article |
+
+## ThirdReality brings Matter over Thread sensors and two new hubs
+
+ThirdReality will show six Matter over Thread devices at CES 2027. The six devices are the ST10 motion sensor, HT10 soil sensor, TP1 plug, TML1 bulb, WT10 leak sensor and a temperature and humidity sensor lite.
+
+The TP1 smart plug and TML1 colour bulb already hold Matter 1.4.2 certification, according to HomeKitNews. The plug received certification in November 2026 and the bulb followed in December 2026. The bulb supports brightness, colour temperature and full-colour lighting.
+
+Three Matter over Wi-Fi products join them. These are a Matter Smart Relay, the LW20 Smart Light Bulb and the PW10 Smart Plug. The PW10 received Matter 1.4.2 certification in November 2026, and it supports on and off control through compatible Matter platforms.
+
+ThirdReality will also preview two hubs: the Smart Bridge Gen 3 and the Smart Hub Pro Gen 3. Both are meant to handle more device management and automations inside the home, according to the company and HomeKitNews. The details are thin, though. Connectivity options, Matter controller support and Thread border router features had not been published on 25 December 2026.
+
+The company also says it has seven product innovations planned for the first quarter of 2027. These cover home security, energy monitoring, smart gardening and outdoor connectivity. The press release mentions solar-powered outdoor connectivity and local security, plus work on privacy-conscious sensing for independent living. It does not say which products from the CES lineup will ship first.
+
+For Home Assistant users, the Matter over Thread list is the part worth watching. A Thread device needs a Thread border router and a Matter controller. ThirdReality's existing Zigbee gear works with Home Assistant through a Zigbee coordinator, so the new line does not make that setup obsolete. My guide to [Thread border routers](/smart-home/what-is-a-thread-border-router/) explains what the router does and when a hub is not enough.
+
+Source: [ThirdReality press release, 23 December 2026](https://prweb.com/releases/thirdreality-brings-the-local-first-smart-home-to-life-at-ces-2027-302973546.html); HomeKitNews, 25 December 2026.
+
+## SwitchBot Lock Vision UWB adds hands-free Apple Home Key
+
+SwitchBot will show the Lock Vision UWB at CES 2027, and the company calls it its first Aliro-ready smart lock. The lock uses Matter over Thread and supports Apple Home Key with a compatible iPhone or Apple Watch. Ultra-wideband is meant to unlock the door as you approach.
+
+SwitchBot says the lock distinguishes an approach from outside from movement inside the house. That detail matters because a lock that unlocks when you walk past it indoors would be a security problem. The company has not published Aliro certification or a cross-platform digital key list yet.
+
+The lock has eight entry methods in total. These include 3D facial recognition and palm-vein recognition, both processed on the lock. SwitchBot claims a false recognition rate below 0.0001% for each, and it includes guest passcodes that can be set for one use, a limited time or a schedule.
+
+Battery life is claimed at 11 months minimum in SwitchBot's Thread-mode test conditions, from a 10,000 mAh rechargeable battery. A separate CR123A backup battery is rated for up to 500 locking or PIN-unlocking operations. The motor speed is doubled from 25 to 50 rpm compared with the earlier Lock Vision series, and the exterior unit has an IP65 rating.
+
+SwitchBot lists Home Assistant among the platforms it supports. The lock itself needs a compatible Matter controller and Thread border router for the Matter features. Pricing and a retail release date were not included in the 15 December 2026 announcement. The company will show it at booth 52755 in the Venetian Expo from 6 to 9 January 2027.
+
+Source: [SwitchBot Lock Vision UWB announcement, 15 December 2026](https://eng.pressbee.net/show5009541.html)
+
+## Aqara teases six new products for spatial intelligence
+
+Aqara's CES 2027 page is a teaser rather than a product list. The company says it will debut six never-before-seen products across new cameras, door locks and sensors. It calls the theme "Spatial Intelligence for Every Home".
+
+The showroom will combine lighting, motors and Aqara Studio in real time, according to the page. Aqara also mentions Home Assistant in its Homebook section, but the CES page does not name the six products or list specifications. Its booth is 51244 in the Venetian Expo.
+
+Until Aqara publishes model names and prices, the six products are a watch item rather than a buying recommendation. The company already sells Matter devices that work with Home Assistant. My [Matter 1.5 and 1.6 guide](/smart-home/matter-1-5-and-1-6-what-works-at-home/) covers which new device types Home Assistant can already use.
+
+Source: [Aqara CES 2027 page, checked 27 December 2026](https://aqara.com/en/pages/ces-2027)
+
+## iRobot Roomba Max 875 Combo is already on sale
+
+The Roomba Max 875 Combo with AutoWash Dock is a CES 2027 Innovation Award honoree in the Home Appliances category. Unlike the other products here, it is already listed as in stock on iRobot's US store.
+
+The iRobot page lists the robot and dock at $799.99 on 27 December 2026, reduced from $1,199.99. The company's offer page says the $400 discount runs through 11:59 PM EST on 9 January 2027. Prices vary by seller and promotion.
+
+The company describes the model as its robot vacuum and mop with SealForce technology, ultrasonic ThermaMist, a PowerSpin Max roller mop, DriLift for carpets and PerfectEdge cleaning. ClearView Pro and PrecisionVision AI handle navigation. The AutoWash Dock is rated for up to 90 days of hands-free maintenance.
+
+That $799.99 sale price makes it the most concrete buying story before CES opens. It is still a premium robot vacuum and mop, so compare it against the alternatives in my [robot vacuum guide for pet hair](/home-diy/best-robot-vacuums-for-pet-hair/) before spending that much.
+
+Source: [iRobot Roomba Max 875 Combo product page, checked 27 December 2026](https://www.irobot.com/en_US/roomba-max-875-combo-robot-plus-autowash-dock/Z185020.html); [CES 2027 Innovation Awards listing](https://ces.tech/ces-innovation-awards/2027/roomba-max-875-combo-robot-plus-autowash-dock)
+
+## What else is on the CES 2027 award list?
+
+The Yarbo M Series is another CES 2027 Innovation Award honoree. CES describes it as a compact modular outdoor robotics platform for small and mid-sized yards. It uses one universal core with interchangeable modules for mowing, trimming, snow removal and towing.
+
+ThirdReality and Aqara are not the only smart home names on the show floor. CES also has a smart home sample itinerary that covers energy management, security and AI assistance. The show runs from 6 to 9 January 2027, so more specifications and prices should arrive during the first week of January.
+
+## What should Home Assistant users wait for?
+
+Wait for prices, firmware details and independent tests before replacing working gear. Matter over Thread is a strong fit for sensors and locks because Thread is low power and local. It still needs a Thread border router, and a Matter controller has to support the device type.
+
+The ThirdReality WT10 water leak sensor and SwitchBot Lock Vision UWB are the clearest examples. A leak sensor's value depends on alerts that arrive when the hub is offline, while a lock's value depends on reliable unlock speed and good battery life. Neither company had published those test results at the CES 2027 preview stage.
+
+If you already run Zigbee sensors on Home Assistant, there is no reason to switch before the new models ship. My guide to [keeping pipes from freezing](/home-diy/how-to-keep-pipes-from-freezing/) covers the leak risks that matter most in January.
+
+## FAQ
+
+<Accordion label="When is CES 2027?" group="faq">
+CES 2027 runs from 6 to 9 January 2027 in Las Vegas, according to the Consumer Technology Association. ThirdReality will exhibit at the Venetian Expo from 6 to 9 January at booth 52359.
+</Accordion>
+
+<Accordion label="Which ThirdReality devices use Matter over Thread?" group="faq">
+The six devices are the ST10 motion sensor, HT10 soil sensor, TP1 smart plug, TML1 colour bulb, WT10 water leak sensor and a temperature and humidity sensor lite. The TP1 and TML1 hold Matter 1.4.2 certification.
+</Accordion>
+
+<Accordion label="Does SwitchBot Lock Vision UWB work with Home Assistant?" group="faq">
+SwitchBot lists Home Assistant among the supported platforms. Matter over Thread features also need a compatible Matter controller and Thread border router. The lock had no price or release date on 27 December 2026.
+</Accordion>
+
+<Accordion label="How much does the Roomba Max 875 Combo cost?" group="faq">
+The iRobot page lists the Roomba Max 875 Combo with AutoWash Dock at $799.99 on 27 December 2026, reduced from $1,199.99. The company says the $400 offer ends at 11:59 PM EST on 9 January 2027.
+</Accordion>
+
+<Accordion label="What did Aqara announce for CES 2027?" group="faq">
+Aqara says it will debut six never-before-seen products across cameras, door locks and sensors. It has not published model names, specifications or prices for those six products yet.
+</Accordion>
+
+<Accordion label="Do Matter over Thread devices need a hub?" group="faq">
+They need a Thread border router and a Matter controller. A single hub can combine both roles, or you can use a separate border router and a Home Assistant server as the controller.
+</Accordion>
+
+<Accordion label="Is the $799.99 Roomba price permanent?" group="faq">
+No. iRobot lists $799.99 as a limited-time offer, reduced from $1,199.99, and says it ends on 9 January 2027. Retail prices can change after the promotion.
+</Accordion>
