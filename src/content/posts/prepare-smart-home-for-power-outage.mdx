@@ -1,0 +1,169 @@
+---
+title: "How to prepare a smart home for a power outage: backups, UPS and safety"
+meta_title: "How to prepare a smart home for a power outage: backups, UPS and safety"
+description: "Prepare a smart home for a power outage with a UPS for network gear, tested backups, battery sensors and food safety steps. Official sources checked 27 December 2026."
+date: 2027-01-02
+image: "../../assets/images/imported/candle-power-outage.jpg"
+imageAlt: "A person holding a lit candle in a dim room during a power outage"
+imageFit: "cover"
+authors: ["misho"]
+categories: ["Smart Home"]
+tags: ["power-outage", "home-assistant", "ups"]
+slug: "smart-home/prepare-smart-home-for-power-outage"
+draft: false
+---
+
+Prepare a smart home for a power outage by putting the router, modem and hub on a UPS. Keep tested backups, a written recovery plan and battery sensors for alerts.
+
+This guide is based on Ready.gov, FoodSafety.gov and Home Assistant's backup and UPS documentation. I checked those pages on 27 December 2026. It is not a hands-on test or a product review, and it contains no purchase links.
+
+*Illustrative cover photo: a person holding a lit candle indoors. Photo: Anna Tarazevich / Pexels.*
+
+A power outage tests two systems at once: the house and the smart home itself. Mains-powered Wi-Fi devices go silent when the grid drops. Battery devices may keep reporting if the hub and its radio still have power. Preparation starts with knowing which layer fails first.
+
+![A person reading a book by flashlight in a dim room](../../assets/images/imported/flashlight-reading-power-outage.jpg)
+
+*Illustrative photo: reading by flashlight during a power cut. Photo: Artem Podrez / Pexels.*
+
+## What should a smart home power outage plan cover?
+
+| Layer | What it covers | What keeps working | Main limit |
+| --- | --- | --- | --- |
+| Network | Modem or fiber box, Wi-Fi router | Internet access and remote app control | Provider service and UPS runtime |
+| Hub | Home Assistant server or mini PC | Local automations, dashboards and logs | Power draw and UPS runtime |
+| Sensors | Battery Zigbee, Thread, Z-Wave or Matter sensors and locks | Local reports and lock control if the hub is up | Radio reach and battery level |
+| Food safety | Battery fridge and freezer thermometer with its own alarm | Temperature alerts without opening the door | Warns only and does not cool |
+| Safety alarms | Battery smoke and carbon monoxide alarms | Local alarm sound | Regular testing and battery checks |
+| Generator | Outdoor generator and heavy-duty cords | Power for chosen appliances | Fuel, weather and carbon monoxide risk |
+
+## What happens to a smart home when the power goes out?
+
+When mains power drops, Wi-Fi routers, smart speakers, hubs and every mains-powered plug or bulb lose power at once. Cloud apps then show devices as unavailable. Wired cameras and network video recorders stop too unless they have backup power.
+
+Battery sensors, locks and remotes may keep working locally. They often depend on a hub or a radio stick that also needs power. A smart lock with a keypad may still open with a key. Keep a physical key outside the smart system.
+
+If you want to know which devices run on batteries, our comparison of [Zigbee, Wi-Fi and Matter](/smart-home/zigbee-vs-wifi-vs-matter/) covers the trade-offs. A winter outage can also put plumbing at risk once heating stops. Our [winter plumbing checklist](/home-diy/how-to-keep-pipes-from-freezing/) covers that side of the same night.
+
+A UPS does not restore the internet by itself. The modem or fiber box and the router both need power. Internet service may also fail when neighborhood equipment loses power. Have a phone plan that does not depend on home Wi-Fi.
+
+## Why put the router, modem and hub on a UPS?
+
+A UPS is a battery between the wall socket and your equipment. It keeps chosen devices running for a short time after the power fails. Put the modem or fiber box, the router and the smart home hub on it first. That keeps local dashboards reachable on your home network and gives remote alerts a chance to send.
+
+Size the UPS for the gear you connect. A small desktop UPS is meant for network gear, not space heaters, kettles or a full-size sump pump. Check the watt rating on each power supply and stay below the UPS output rating. Runtime varies with load and battery age. Use the maker's runtime chart for a realistic estimate.
+
+UPS alerts help before the battery dies. Many models have USB or network ports that share battery status with a computer. The Network UPS Tools project, or NUT, is one common tool. Home Assistant's NUT integration can show status and send notifications when it has a NUT server to talk to. Check the integration page for supported hardware before buying.
+
+## Which devices keep working without mains power?
+
+Battery sensors usually keep working during an outage. Door and window sensors, motion sensors, temperature sensors and leak sensors can still report to a hub that has power. Z-Wave, Zigbee and Thread devices often pass messages through mains-powered neighbours. If those neighbours die, range shrinks and some sensors may drop off.
+
+Battery cameras work for a while if they record locally to a card or use their own cellular link. Wi-Fi cameras die with the router. A video doorbell with a battery may still ring locally, but phone alerts may fail once internet drops.
+
+Smoke and carbon monoxide alarms do not depend on your smart home. Ready.gov recommends working carbon monoxide detectors on every level of the home. Keep them on their own battery backup. Smart alerts are a bonus, not a substitute for an alarm that sounds in the hallway.
+
+## How should you back up Home Assistant before an outage?
+
+Backups matter because an outage can corrupt a database or storage card. A power cut can also leave hardware dead when power returns. Home Assistant backups are encrypted by default and stored as compressed .tar files. On Home Assistant OS they sit in the /backup folder. On Home Assistant Container they sit in the backups folder inside your configuration directory.
+
+Automatic backups can run on a schedule. The documentation's recommended setup backs up everything daily except media, the share folder and local apps. It keeps the last three backups. It stores them on the system and on Home Assistant Link if you are logged in. You can choose custom retention, locations and data.
+
+Keep the encryption key somewhere safe and available offline. Home Assistant's setup flow asks you to download an emergency kit with the key. You need that key to restore. A backup stored only on the same failing drive is not enough. Copy one backup to a network share or a computer in another room.
+
+A copy in the same house may not help after a flood, fire or theft. Keep one backup off site. Test a restore on spare hardware or a virtual machine before you need it. Write a short recovery note and store it with the emergency kit.
+
+## What should you do about food and medicine in an outage?
+
+Keep refrigerator and freezer doors closed as much as possible. Ready.gov says a refrigerator keeps food cold for about four hours. A full freezer keeps temperature for about 48 hours. Put a thermometer inside and check it after power returns.
+
+FoodSafety.gov says a refrigerator keeps food safe for up to 4 hours with the door closed. Discard perishable food after 4 hours without power. Discard food exposed to 40 degrees Fahrenheit or higher for more than 2 hours. Never taste food to judge whether it is safe.
+
+A battery temperature sensor with its own alarm can warn you without opening the door. Standalone models work even when your hub is down. Check their official manual for the temperature range and alarm method. I tested no model and name none here.
+
+Plan for refrigerated medicine. Ready.gov says to ask a pharmacist or doctor for a power outage plan. If power is out for more than a day, discard refrigerated medicine unless the label says otherwise. Ask a doctor or pharmacist for a new supply.
+
+## How do you run a generator without carbon monoxide risk?
+
+Carbon monoxide kills quickly and has no smell, color or taste. Never run a generator in a garage, basement, crawlspace or attached shed. Ready.gov says to use generators outdoors and at least 20 feet from windows, doors and attached garages. Point exhaust away from the house.
+
+Install working carbon monoxide detectors with battery backup in central locations on every level of your home. Ready.gov also says never to use a gas stove or oven to heat the home. Keep the generator dry and protected from rain or flooding. Let it cool before refueling because spilled fuel on hot parts can ignite.
+
+Connect appliances with heavy-duty extension cords. Follow the maker's instructions for load limits. Do not connect a portable generator to home wiring without a proper transfer switch and a qualified electrician. Backfeeding a home circuit can injure utility workers.
+
+## What alerts can you automate before the outage?
+
+Write the plan before the grid drops. Useful alerts include a UPS battery low warning, a freezer temperature rise warning and a water leak alert. A power restored message tells you when systems are back. Test each alert while the power is still on.
+
+Check where each alert is created. A notification sent through a cloud service needs working internet. A text-to-speech announcement or a siren needs power on the hub and speakers. Put the hub, router, modem and any network switch on the UPS if you want those alerts to survive.
+
+Keep a paper list of contacts, account details and local outage numbers. Ready.gov suggests flashlights for every household member and a plan for phone charging. Keep a battery radio for official updates.
+
+## What is confirmed and what is still unknown?
+
+Confirmed points come from the sources checked on 27 December 2026. Ready.gov gives the four-hour refrigerator figure, the 48-hour full freezer figure, the 20-foot generator distance and the carbon monoxide advice. FoodSafety.gov gives the four-hour and two-hour food discard rules. Home Assistant documents encrypted backups, local storage paths and the recommended daily backup that keeps three copies. Its NUT integration documents UPS status monitoring.
+
+Unknown points depend on your home. UPS runtime depends on the connected load, battery age and the exact model. Battery sensor life depends on radio traffic, signal quality and battery type. Your internet provider's backup time for the fiber box is not published in these sources. Check the manual for each device before you rely on it.
+
+## Who needs this plan, and who can skip it?
+
+This plan is for homes that rely on a smart home hub, home network, medical equipment or a freezer full of food. It is not for anyone who expects a small UPS to run a heater, an air conditioner or a whole house. It is also not for anyone who wants a tested ranking of specific products; this guide names none.
+
+If you have no critical devices and a short outage is a minor inconvenience, keep charged flashlights, a power bank and a battery radio. Skip the UPS if you will not maintain and test it. Skip the generator if you cannot operate it outdoors safely. Always keep working smoke and carbon monoxide alarms regardless.
+
+## Sources
+
+- Ready.gov, [Power Outages](https://www.ready.gov/power-outages), last updated 4 June 2026, checked 27 December 2026.
+- FoodSafety.gov, [Food Safety During Power Outage](https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage), checked 27 December 2026.
+- Home Assistant, [Backups](https://www.home-assistant.io/common-tasks/general/backups/), checked 27 December 2026.
+- Home Assistant, [Network UPS Tools (NUT) integration](https://www.home-assistant.io/integrations/nut/), checked 27 December 2026.
+- Pexels photo credits: Anna Tarazevich, [person holding a lit candle](https://www.pexels.com/photo/close-up-photo-of-a-person-holding-a-lighted-candle-5390735/) and Artem Podrez, [person reading with a flashlight](https://www.pexels.com/photo/person-using-a-flashlight-on-a-book-7504722/), checked 27 December 2026.
+
+## FAQ
+
+<Accordion label="How long does a UPS keep a router and hub running?" group="faq">
+
+Runtime depends on the battery capacity and the connected load. Read the UPS maker's runtime chart and add up the watt ratings on your router, modem and hub. Battery age also cuts runtime over the years. Test the UPS under load before winter.
+
+</Accordion>
+
+<Accordion label="Should I plug my fridge or space heater into a UPS?" group="faq">
+
+No. A small UPS is designed for electronics such as routers, modems and hubs. A fridge, space heater, kettle or full-size sump pump draws far more power than a desktop UPS can supply. Use a generator outdoors for large appliances and follow Ready.gov safety rules.
+
+</Accordion>
+
+<Accordion label="Do Zigbee and Thread sensors still work in a power cut?" group="faq">
+
+They can if they run on batteries and your hub and radio still have power. Mains-powered devices in the mesh lose power and stop passing messages. That can shorten range or make some battery sensors unreachable. A UPS on the hub, router and modem keeps the local network alive.
+
+</Accordion>
+
+<Accordion label="Will Home Assistant send an alert during a blackout?" group="faq">
+
+Only if the alert path still has power and internet. A cloud push needs the router, modem and internet service to work. A local siren or text-to-speech announcement needs the hub and speakers powered. Put the hub, router and modem on a UPS to keep alerts alive.
+
+</Accordion>
+
+<Accordion label="How often does Home Assistant back up by default?" group="faq">
+
+The documentation's recommended automatic setup runs a backup daily and keeps the last three. It backs up everything except media, the share folder and local apps. You can change the schedule, retention, data and storage locations. Download the encryption key kit so you can restore.
+
+</Accordion>
+
+<Accordion label="Is food still safe after four hours without power?" group="faq">
+
+FoodSafety.gov says a refrigerator keeps food safe for up to 4 hours when the door stays closed. Discard perishable food such as meat, fish, eggs and leftovers after 4 hours without power. Discard food exposed to 40 degrees Fahrenheit or higher for more than 2 hours. When in doubt, throw it out.
+
+</Accordion>
+
+<Accordion label="How far should a generator sit from the house?" group="faq">
+
+Ready.gov says generators and fuel should be used outdoors at least 20 feet away from windows, doors and attached garages. Never run one in a garage, basement or crawlspace. Install working carbon monoxide detectors on every level of the home.
+
+</Accordion>
+
+<Accordion label="Do I need a UPS if my power outages are rare?" group="faq">
+
+Not always. If outages are short and your smart home has no critical jobs, charged flashlights, a power bank and a battery radio may be enough. A UPS helps most when you need remote alerts, medical equipment or reliable network uptime. Remember to test it regularly.
+
+</Accordion>

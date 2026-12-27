@@ -1,0 +1,153 @@
+---
+title: "Home Assistant in 2026: what changed for Matter, Thread, Zigbee and Z-Wave"
+meta_title: "Home Assistant in 2026: what changed for Matter, Thread, Zigbee and Z-Wave"
+description: "Home Assistant's 2026 open standards recap: Matter 1.6.2 support, Thread 1.4, Zigbee Green Power, Z-Wave maps and local lock management, checked 27 December 2026."
+date: 2026-12-29
+image: "../../assets/images/imported/home-assistant-smart-home-phone.jpg"
+imageAlt: "A hand holds a phone with a blank screen next to a white smart camera, bulbs and sensors on a pale surface"
+imageFit: "cover"
+authors: ["misho"]
+categories: ["Smart Home"]
+tags: ["home-assistant", "matter", "thread"]
+slug: "smart-home/home-assistant-open-standards-2026"
+draft: false
+---
+
+Home Assistant's 2026 open standards work added Matter 1.6.2 support, Thread 1.4 as the default in its border router app, Zigbee Green Power and a Z-Wave mesh map. The gain is more local device support with fewer vendor apps.
+
+This explainer is based on the Open Home Foundation's 23 December 2026 review, Home Assistant documentation and release notes, checked on 27 December 2026. It is not a hands-on test or a product review. No hardware was supplied, and this article has no purchase links.
+
+*Illustrative cover photo: a smartphone beside smart home devices. Photo: Jakub Zerdzicki / Pexels.*
+
+The 2026 recap is the Open Home Foundation's own summary of the year. It describes what its developers shipped, what is still experimental and what remains on the roadmap. That makes it useful for Home Assistant users who want to know which changes affect their setup now. It also helps separate confirmed software progress from features that still depend on device makers and app support.
+
+## What changed in Home Assistant in 2026?
+
+The biggest changes are in protocol engines and local management. Matter moved to a new server engine, Thread became easier to share across hubs, Zigbee gained batteryless switch support, and Z-Wave gained a visible mesh map and local lock management. The table summarises the status reported on 23 December 2026.
+
+| Protocol or area | Change in 2026 | Status reported on 23 December 2026 | What it means at home |
+| --- | --- | --- | --- |
+| Matter | Matter Server rebuilt on matter.js; network map, cameras, closures and Bluetooth-based setup added | Matter 1.6.2 supported; work on 1.7.0 wrapping up | Faster reconnects and more device types, if your device and app support them |
+| Thread | Thread 1.4 became the default in the OpenThread Border Router app | Live in the app; easier sharing and joining still in progress | Fewer connection problems and a path to sharing one Thread network between hubs |
+| Zigbee | Green Power for batteryless switches, network health page and button triggers | Live; the Ziggurat Zigbee stack is experimental and not in Home Assistant yet | More control and better diagnostics, but the new open stack is not ready for daily use |
+| Z-Wave | Real mesh connection map, automation conditions and lock PIN management | Live in the official Z-Wave JS app | You can see weak links and manage lock codes without the maker's app |
+| Other radios | Infrared, radio frequency, serial and Modbus support expanded; ESPHome Device Builder | Live in various forms; Sendspin audio standard approaching first full version | Older remotes and energy equipment are easier to bring into Home Assistant |
+
+The table is a summary, not a compatibility list. Home Assistant can only expose a feature when the protocol stack, the device firmware and the integration all support it. A Matter badge alone does not promise every feature on every model.
+
+## Why does the Matter Server rebuild matter?
+
+Home Assistant rebuilt its Matter Server on matter.js in June 2026. Matter Server is the engine that runs Matter devices in Home Assistant. The Open Home Foundation says the new engine gives faster reconnects after a device restarts and more reliable firmware updates. It also runs stricter checks on uncertified devices.
+
+The same recap lists several Matter additions. Home Assistant can now show a network map of Thread and Wi-Fi devices. It supports Matter cameras with live video and two-way audio, plus closures such as garage doors and gates. Users can add a Matter device without a phone by using Home Assistant's Bluetooth adapters and proxies. Matter vacuums can be sent to clean specific rooms, which the recap calls a highly requested feature.
+
+Matter Server supports Matter 1.6.2, according to the recap. Work on Matter 1.7.0 was still wrapping up when the review was published on 23 December 2026. That is a status statement, not a release promise. Device makers and phone apps still add Matter features on their own schedules. My earlier explainer on [what Matter 1.5 and 1.6 changed](/smart-home/matter-1-5-and-1-6-what-works-at-home/) covers the specification side in more detail.
+
+![Wi-Fi router with two antennas on a wooden desk](../../assets/images/imported/wifi-router-home-network.jpg)
+
+*Illustrative photo: a Wi-Fi 6 router on a wooden desk. Photo: Pascal / Pexels.*
+
+## What does Thread 1.4 change for border routers?
+
+Thread 1.4 became the default in the OpenThread Border Router app in June 2026. The Open Home Foundation says the update cleared up a run of connection problems. The app is the piece that links Thread devices to the rest of the network.
+
+Thread 1.4 also introduced credential sharing. A new hub can use the credentials of an existing Thread network instead of creating its own separate network. The recap says work continues to make sharing and joining networks easier from Home Assistant itself. In practice, that should reduce the number of parallel Thread networks in a home with more than one hub. It does not remove the need for a border router. My guide to [what a Thread border router does](/smart-home/what-is-a-thread-border-router/) explains the basics.
+
+## What is new for Zigbee and batteryless switches?
+
+Zigbee in Home Assistant gained several practical improvements in 2026. The recap names Green Power support for batteryless switches, a full-page device view and a network health page. The health page flags weak connections and devices that never finished setup. Zigbee Home Automation also added entities for remote button presses, so those presses can be used as automation triggers.
+
+The recap is careful about the underlying Zigbee stack. It says Zigbee in Home Assistant still depends on stacks written by chip vendors, which Home Assistant cannot fully control. That is why the team started Ziggurat, its own open-source Zigbee stack written in Rust. Ziggurat is still experimental and not in Home Assistant yet. Treat it as a long-term project, not a feature you can install today.
+
+Batteryless switches are a useful sign of progress. They can send a command without a coin cell, which cuts maintenance and avoids dead batteries in hard-to-reach places. They still need a Zigbee network, a compatible coordinator and an integration that supports Green Power. Check the device listing before assuming a particular switch will work.
+
+## How did Z-Wave and smart locks improve?
+
+Z-Wave users can now see their network on a map of the real mesh connections. The map shows which device talks to which and how well. Home Assistant also added automation conditions, which are extra checks that decide whether an automation runs. It moved the Z-Wave installer tools into the official Z-Wave JS app, which can be opened from its page or shown in the sidebar.
+
+The Open Home Foundation recommends switching from the separate Z-Wave JS UI app to the official app. The official app is managed by Home Assistant and is usually more up to date, according to the recap. The switch takes a few steps, and Home Assistant's documentation walks users through them. Users who rely on Z-Wave JS UI for special tools can keep it, but they should know the official app is the default path.
+
+Lock management was a bigger change. Matter locks gained local PIN and user management in Home Assistant 2026.4. Z-Wave locks followed in 2026.6. Both use a shared foundation that does not depend on the protocol. Users can add people, set codes and manage access from the device page without opening the maker's app. Z-Wave JS UI goes further with fingerprint and PIN learning. The recap says the team is now asking whether credentials should belong to a person instead of a lock, and what Aliro could add as an industry standard. Those questions are still open.
+
+## What about infrared, radio frequency, serial and Modbus?
+
+Home Assistant spent 2026 bringing older and industrial devices into the same local system. Infrared, radio frequency, serial and Modbus all received proper support, according to the recap. An inexpensive ESP32 board running ESPHome can act as an infrared or radio frequency proxy. It sends the same signals as a remote. The same setup can share a serial port over the network.
+
+Modbus became easier for home energy equipment. Solar inverters, heat pumps and battery systems often speak Modbus. Home Assistant now lets users pick a device in the interface instead of describing every register by hand. Those connections also have their own panel under Settings, Connectivity, which shows what is connected and which integrations are in use.
+
+ESPHome also became easier to start with. Its dashboard became the new Device Builder, where a device can be configured visually without writing YAML. The recap also mentions Sendspin, an open standard for multi-room audio, which is approaching its first full version. Sendspin can now stream in as well as out, so a turntable can play on speakers in other rooms. These are useful building blocks, but they are not a reason to replace working hardware. My comparison of [Zigbee, Wi-Fi and Matter](/smart-home/zigbee-vs-wifi-vs-matter/) explains where each protocol fits.
+
+## What changed in setup, navigation and the Device Database?
+
+Home Assistant tried to reduce friction in 2026. Since release 2026.6, every new Matter device asks for a name and an area straight away. Contact sensors and covers ask what they are attached to. The goal is for Matter setup to need no prior knowledge of border routers or radio types. The recap says Home Assistant wants the same guided setup for every protocol.
+
+Navigation changed too. Since 2026.9, Matter, Zigbee, Z-Wave, Thread, Bluetooth, infrared, radio frequency and serial all sit under one Connectivity entry in Settings. Since 2026.11, a power strip or a two-channel switch appears as one device with a child device for each part. Each part can have its own name and area. That sounds minor until you have a six-outlet strip with six generic names.
+
+The Device Database is a community-powered catalogue built from anonymised, aggregated data that users choose to share. Home Assistant says it can show which protocols and integrations a device works with and whether it needs an internet connection. It is still in preview. The recap says the project reached a first version of contributions around 23 December 2026 and is looking for testers and moderators.
+
+## What is confirmed and what is still unknown?
+
+The confirmed items are the features Home Assistant says it shipped in 2026. These include the matter.js-based Matter Server, Matter 1.6.2 support, Thread 1.4 in the OpenThread Border Router app and Zigbee Green Power. The list also includes the Z-Wave mesh map, local lock PIN management and the Connectivity settings layout.
+
+Several items are works in progress. Matter 1.7.0 was still wrapping up on 23 December 2026. Easier Thread network sharing from Home Assistant is still being developed. Ziggurat is experimental and not in Home Assistant. Sendspin has not reached its first full version. The Aliro credential question is a discussion, not a shipped feature.
+
+One limit applies to everything above. Home Assistant's software progress does not update a device's radio or firmware. Older devices keep working with the features they already support. A firmware update may add a feature only if the hardware can handle it. Check release notes and device support pages before planning a change.
+
+## Who needs to act, and who can skip this?
+
+Most Home Assistant users do not need to do anything special because of this recap. If your system runs well, keep it current through the normal update process and read the release notes before each update. Back up first. Home Assistant's documentation says backups are encrypted by default and stored locally as compressed .tar files.
+
+You may want to act if you use a feature listed above. Matter camera or closure users should check whether their device and app expose the feature. Z-Wave users with a weak mesh may benefit from the network map and the official Z-Wave JS app. Lock owners who manage codes for family or guests should check whether their model supports local PIN management. Zigbee users should check whether their coordinator supports Green Power before expecting batteryless switches to work.
+
+This is not for you if you use only Apple Home, Google Home or another platform without Home Assistant. It is also not for anyone who expects a new Matter version to upgrade old hardware. And it is not for anyone who wants a tested buyer's guide; this is an explainer about software capabilities, not a product recommendation.
+
+## Sources
+
+- Open Home Foundation, [Open standards in 2026: A year of great progress](https://home-assistant.io/blog/2026/12/23/open-standards-in-2026/), published 23 December 2026, checked 27 December 2026.
+- Home Assistant, [Backups](https://www.home-assistant.io/common-tasks/general/backups/), checked 27 December 2026.
+- Home Assistant, [Backup integration](https://www.home-assistant.io/integrations/backup/), checked 27 December 2026.
+- Pexels photo credits: Jakub Zerdzicki, [smart home devices and phone](https://www.pexels.com/photo/smart-home-devices-and-mobile-phone-integration-30170004/) and Pascal, [Wi-Fi 6 router on a wooden desk](https://www.pexels.com/photo/modern-wifi-6-router-on-wooden-desk-32698507/), checked 27 December 2026.
+
+## FAQ
+
+<Accordion label="What Matter version does Home Assistant support now?" group="faq">
+
+The Open Home Foundation's 23 December 2026 recap says the Matter Server supports Matter 1.6.2. Work on Matter 1.7.0 was still wrapping up at that time. Device features also depend on the device firmware and the app or integration you use.
+
+</Accordion>
+
+<Accordion label="Does Thread 1.4 mean I can delete my Thread border router?" group="faq">
+
+No. Thread 1.4 became the default in the OpenThread Border Router app and added credential sharing between Thread networks. You still need at least one Thread border router to connect Thread devices to your network. Sharing makes it easier for another hub to join an existing Thread network.
+
+</Accordion>
+
+<Accordion label="Can I manage smart lock codes without the manufacturer app?" group="faq">
+
+For supported locks, yes. Home Assistant added local PIN and user management for Matter locks in release 2026.4 and for Z-Wave locks in 2026.6. You add users, set codes and manage access from the device page. Check that your lock model supports the feature.
+
+</Accordion>
+
+<Accordion label="What is Zigbee Green Power?" group="faq">
+
+Green Power lets batteryless switches send commands over Zigbee without a coin cell. Home Assistant added support in 2026. You still need a compatible Zigbee coordinator and a switch that supports Green Power. Check the device listing before you buy one.
+
+</Accordion>
+
+<Accordion label="What is Ziggurat?" group="faq">
+
+Ziggurat is an open-source Zigbee stack that Home Assistant is writing in Rust. It is still experimental and not in Home Assistant as of 23 December 2026. It is separate from the Zigbee code Home Assistant uses today.
+
+</Accordion>
+
+<Accordion label="Is the Home Assistant Device Database finished?" group="faq">
+
+No. Home Assistant describes the Device Database as a preview built from anonymised, aggregated data that users choose to share. The 23 December 2026 recap says the project reached a first version of contributions and is looking for testers and moderators.
+
+</Accordion>
+
+<Accordion label="Do I need to update my old Thread or Zigbee devices for these changes?" group="faq">
+
+No. Older devices keep working with the features they already support. The new features live in Home Assistant and its protocol tools. A firmware update may add a feature if the device hardware supports it, but software changes cannot add a radio the device does not have.
+
+</Accordion>

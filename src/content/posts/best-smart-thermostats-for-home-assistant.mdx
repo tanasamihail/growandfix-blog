@@ -38,7 +38,7 @@ This is a research guide, not a hands-on installation test. I compared manufactu
 
 Yes, but the path depends on the model. Home Assistant can control Matter thermostats locally over Wi-Fi or Thread through its Matter integration. It can also talk to HomeKit thermostats locally through the HomeKit Device integration. Brand cloud integrations such as ecobee and Google Nest still exist, and they add features, but they depend on an internet account.
 
-That distinction matters in a power cut or an internet outage. A local integration keeps working inside the house when the vendor's cloud goes down. A cloud integration gives you remote access and some advanced features, but it can break when the vendor changes its API. SmartThings users learned that lesson on 15 December 2026.
+That distinction matters in a power cut or an internet outage. A local integration keeps working inside the house when the vendor's cloud goes down. A cloud integration gives you remote access and some advanced features, but it can break when the vendor changes its API. SmartThings users learned that lesson on 15 December 2026. For a full plan covering router backup, Home Assistant backups and freezer safety, see our guide to [preparing a smart home for a power outage](/smart-home/prepare-smart-home-for-power-outage/).
 
 For Matter devices, Home Assistant runs its own Matter controller as a separate app. Home Assistant recommends running the Matter app on Home Assistant OS. Thread-based thermostats also need a Thread border router in the home, though some thermostats include one.
 
