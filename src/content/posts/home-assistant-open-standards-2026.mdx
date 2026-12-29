@@ -71,7 +71,7 @@ Lock management was a bigger change. Matter locks gained local PIN and user mana
 
 ## What about infrared, radio frequency, serial and Modbus?
 
-Home Assistant spent 2026 bringing older and industrial devices into the same local system. Infrared, radio frequency, serial and Modbus all received proper support, according to the recap. An inexpensive ESP32 board running ESPHome can act as an infrared or radio frequency proxy. It sends the same signals as a remote. The same setup can share a serial port over the network.
+Home Assistant spent 2026 bringing older and industrial devices into the same local system. Infrared, radio frequency, serial and Modbus all received proper support, according to the recap. An inexpensive ESP32 board running ESPHome can act as an infrared or radio frequency proxy. It sends the same signals as a remote. The same setup can share a serial port over the network. If you want a ready-made hub instead of a DIY board, my [Broadlink RM4 Mini vs Bestcon RM4C mini comparison](/smart-home/broadlink-rm4-mini-vs-bestcon-rm4c-mini/) covers two of the cheapest options the Broadlink integration supports.
 
 Modbus became easier for home energy equipment. Solar inverters, heat pumps and battery systems often speak Modbus. Home Assistant now lets users pick a device in the interface instead of describing every register by hand. Those connections also have their own panel under Settings, Connectivity, which shows what is connected and which integrations are in use.
 

@@ -1,0 +1,200 @@
+---
+title: "Broadlink RM4 Mini vs Bestcon RM4C mini: which IR blaster should you buy?"
+description: "Broadlink RM4 Mini vs Bestcon RM4C mini compared on price, size, code libraries and Home Assistant support, with a clear pick for each budget."
+date: 2026-12-30
+image: "../../assets/images/imported/broadlink-rm4-mini.jpg"
+imageAlt: "Broadlink RM4 mini IR hub, a black puck-shaped device with a blue status light"
+authors: ["misho"]
+categories: ["Smart Home"]
+tags: ["broadlink", "home-assistant", "infrared"]
+slug: "smart-home/broadlink-rm4-mini-vs-bestcon-rm4c-mini"
+---
+
+<Notice type="success" title="Reader-supported">
+
+GrowAndFix is reader-supported. When you buy through links on this page, I may earn an affiliate commission at no extra cost to you.
+
+</Notice>
+
+For most homes the pick is the [Broadlink RM4 Mini](https://www.amazon.com/dp/B086VD96LH?tag=growandfix20-20): $25.99, on Home Assistant's supported device list, with a port for an optional temperature sensor. The Bestcon RM4C mini costs $21.99 and covers the same IR jobs.
+
+Both are small 2.4GHz Wi-Fi hubs that learn the codes from your old remotes and blast infrared at the TV or the air conditioner. I checked both Amazon listings and the Home Assistant integration docs on 29 December 2026. Prices and ratings move, so treat the linked pages as the live source.
+
+## At a glance
+
+| Product | Best for | Price (Amazon.com, checked 29 December 2026) | Body | Home Assistant |
+| --- | --- | --- | --- | --- |
+| [Broadlink RM4 Mini](https://www.amazon.com/dp/B086VD96LH?tag=growandfix20-20) | People who want the official brand, a big rating base and the optional temperature sensor | $25.99, rated 4.2 out of 5 from about 1,400 ratings | 48 x 48 x 43.2 mm, about 60 g | Listed as supported by the Broadlink integration |
+| [Bestcon RM4C mini](https://www.amazon.com/dp/B085WYQ1XM?tag=growandfix20-20) | Tight budgets and crowded TV cabinets where every millimeter counts | $21.99, rated 4.3 out of 5 from 454 ratings | 46 x 46 x 43 mm | Listed as supported by the Broadlink integration |
+
+## What is an IR blaster used for?
+
+An IR blaster replaces the infrared remotes you point at your TV, air conditioner, set-top box or soundbar. It learns the codes from the remote you already own, then sends the same light pulses when you tap your phone or speak a command.
+
+The practical uses are the ones that remove friction:
+
+- **One control surface.** TV, STB, DVD player, fan, soundbar and AC in one phone app instead of five remotes. BroadLink's own product page lists more than 10 categories and 7,541 brands (checked 29 December 2026).
+- **Voice control.** "Alexa, turn on the TV" works through the vendor cloud without buying a new TV.
+- **Schedules.** The BroadLink app can switch the TV off at 23:00 or pre-cool a room before you get home.
+- **Room automations.** In Home Assistant, one button can dim the lights, power the soundbar and pause the robot vacuum. A smart plug handles the power strip; the blaster handles the remote buttons. Our [smart plug roundup for Home Assistant](/smart-home/best-smart-plugs-for-home-assistant-5-picks-that-actually-earn-their-outlet/) covers that side.
+- **Cheap retrofit.** A $22 hub makes a dumb TV part of the network. That is a different job from replacing devices with [Zigbee, Wi-Fi or Matter gear](/smart-home/zigbee-vs-wifi-vs-matter/), which you buy when you want the appliance itself online.
+
+Two limits are worth knowing before you order. Infrared needs line of sight and reaches about 8 m, so the hub belongs in the same room as the gear. And these two models are IR only: 433MHz radio for blinds, garage doors and some light strips needs an RM4 pro or RM4C pro instead.
+
+## Broadlink RM4 Mini: the safer default
+
+<AmazonProduct
+  productName="Broadlink RM4 Mini"
+  productDescription="2.4GHz Wi-Fi IR hub that learns remote codes and works with Alexa, Google Assistant and the Home Assistant Broadlink integration."
+  productFeatures={[
+    "38 kHz infrared with an optional HTS2 temperature and humidity cable",
+    "48 x 48 x 43.2 mm body, about 60 g, USB powered",
+    "2.4GHz Wi-Fi only (802.11 b/g/n)",
+    "Alexa, Google Assistant and IFTTT support in the BroadLink app"
+  ]}
+  productLink="https://www.amazon.com/dp/B086VD96LH?tag=growandfix20-20"
+  productImage="/images/products/broadlink-rm4-mini.jpg"
+  productRating={4.2}
+  ratingNote="4.2 out of 5 from about 1,400 Amazon ratings, checked 29 December 2026"
+  recommendedBadge="Our pick"
+  importantConsiderations={[
+    "2.4GHz Wi-Fi only, so a 5GHz-only network will not work",
+    "IR only: no 433MHz radio for blinds or garage doors",
+    "The HTS2 sensor cable is sold separately"
+  ]}
+  pros={[
+    "On Home Assistant's official supported device list",
+    "Optional temperature and humidity readings in the app",
+    "About 1,400 ratings to judge long-term reliability"
+  ]}
+  cons={[
+    "Costs $4 more than the Bestcon",
+    "Needs a clear line of sight to the gear it controls"
+  ]}
+/>
+
+BroadLink publishes the spec sheet itself: 38 kHz infrared, 802.11 b/g/n on 2.4GHz, 5V/1A USB power and standby draw at or below 0.69W (broadlink.ae product page, checked 29 December 2026). The marketing claim is a library of 100,000 appliance models, which is a claim and not a test result. When the library misses your exact TV, you learn the code from the original remote anyway.
+
+![Broadlink RM4 mini IR hub, manufacturer photo](../../assets/images/imported/broadlink-rm4-mini.jpg)
+
+The extra hardware you get is the sensor port. Plug in the HTS2 cable and the BroadLink app shows room temperature and humidity, which is a handy trigger if you already run automations around climate. Nothing in the box needs a hub, a bridge or a subscription.
+
+## Bestcon RM4C mini: the budget pick
+
+<AmazonProduct
+  productName="Bestcon RM4C mini"
+  productDescription="Compact 38 kHz IR blaster that pairs with the BroadLink app and works with Alexa, Google Assistant and Home Assistant."
+  productFeatures={[
+    "46 x 46 x 43 mm body with USB-C power at 5V/1A",
+    "Multi-directional 38 kHz emitter with a typical range of 8 m",
+    "2.4GHz Wi-Fi only (802.11 b/g/n)",
+    "Alexa, Google Assistant and IFTTT support through the BroadLink app"
+  ]}
+  productLink="https://www.amazon.com/dp/B085WYQ1XM?tag=growandfix20-20"
+  productImage="/images/products/bestcon-rm4c-mini.jpg"
+  productRating={4.3}
+  ratingNote="4.3 out of 5 from 454 Amazon ratings, checked 29 December 2026"
+  recommendedBadge="Budget pick"
+  importantConsiderations={[
+    "Sold as B BestCon, a separate brand that reuses the BroadLink app",
+    "IR only: no radio frequency transmitter on board",
+    "Fewer ratings, so long-term reliability data is thinner"
+  ]}
+  pros={[
+    "About $4 cheaper than the RM4 Mini",
+    "Smaller body fits behind a set-top box",
+    "Same app and same Home Assistant integration as the BroadLink"
+  ]}
+  cons={[
+    "No sensor port for temperature and humidity",
+    "Listing numbers vary by seller, so read the box description"
+  ]}
+/>
+
+Retailer spec sheets for the RM4C mini list 46 x 46 x 43 mm, a typical IR range of 8 m, multi-directional emission and standby draw at or below 0.69W (smarthomeu.com and omena.com.ph listings, checked 29 December 2026). The listing claims a 50,000+ device library. Bestcon is a separate manufacturer, Nanjing Bestcon Technologies, and the FCC ID on the box is 2ACDZ-BL3336-P.
+
+![Bestcon RM4C mini with the BroadLink app on a phone, retailer photo](../../assets/images/imported/bestcon-rm4c-mini.jpg)
+
+The trade is simple. You save about $4 and give up the sensor port and a couple hundred ratings. Everything else, from the app to the learning mode to the Home Assistant path, matches the BroadLink.
+
+## How to set up either hub
+
+Setup is the same for both, and it takes about ten minutes:
+
+1. **Pick the spot.** Plug the hub into USB power where it can see the front panel of the TV or AC. IR bounces a little, but a closed cabinet door or a wall kills the signal.
+2. **Join 2.4GHz Wi-Fi.** Both hubs ignore 5GHz networks. Check your phone is on the right band before you start.
+3. **Add it in the app.** Install the BroadLink app, create an account and add the device. Hold the button until the LED blinks, then let the app finish pairing.
+4. **Build the remote.** Choose category and brand for the built-in library, or open learning mode and press the buttons on the original remote while the hub listens.
+5. **Test before hiding it.** Run power, volume and input from the app. A missed code is easier to fix with the hub in your hand.
+
+The Home Assistant docs note that the manufacturer's app is required to get a new device onto the network (home-assistant.io, checked 29 December 2026). There is no way around that first pairing, even if you plan to never open the app again.
+
+## Does it work with Home Assistant?
+
+Yes. Home Assistant's Broadlink integration lists both the RM4 mini and the RM4C mini as supported universal remotes, and it discovers them on your network (home-assistant.io/integrations/broadlink, checked 29 December 2026).
+
+The flow looks like this:
+
+- Add the hub in the BroadLink app once, purely to get it on Wi-Fi.
+- In Home Assistant, go to Settings, then Devices & services, then Add integration, then Broadlink. Discovery usually offers the hub without typing an address.
+- Learn your codes inside Home Assistant. Codes saved in the vendor app do not carry over, because Home Assistant keeps its own command storage.
+
+Learning runs through the `remote.learn_command` action, and you trigger learned codes with `remote.send_command`. A script that teaches the TV power button looks like this:
+
+```yaml
+script:
+  learn_tv_power:
+    sequence:
+      - action: remote.learn_command
+        target:
+          entity_id: remote.living_room
+        data:
+          device: television
+          command: power
+```
+
+Once the codes live in Home Assistant, the hub stops being a gadget and becomes infrastructure. The integration also creates `infrared` entities, so other integrations can fire IR commands at your gear without going through the vendor cloud. That matters when the internet drops: automations keep sending codes on the local network, while Alexa and Google need the cloud. Our [Home Assistant open standards guide](/smart-home/home-assistant-open-standards-2026/) covers where cloud and local control split.
+
+Radio frequency is the exception. The integration only creates `radio_frequency` entities for the pro models (RM pro, RM4 pro, RM4C pro), never for the two minis compared here.
+
+## Which one should you buy?
+
+Buy the [Broadlink RM4 Mini](https://www.amazon.com/dp/B086VD96LH?tag=growandfix20-20) if you want one hub and no second guessing: bigger rating base, official brand, sensor port, $25.99 at the time of checking. That is the one I would put on my own shelf for a Home Assistant setup.
+
+Buy the [Bestcon RM4C mini](https://www.amazon.com/dp/B085WYQ1XM?tag=growandfix20-20) if the budget is tight or the cabinet is shallow. The core experience, app, learning mode and integration, matches the BroadLink, and $4 is $4.
+
+Neither hub is for you if you need 433MHz radio, outdoor use, or a 5GHz-only network. And if your real goal is controlling the appliance itself rather than its remote (power metering, energy stats, firmware updates), a [smart plug](/smart-home/best-smart-plugs-for-home-assistant-5-picks-that-actually-earn-their-outlet/) or a [thermostat](/smart-home/best-smart-thermostats-for-home-assistant/) does that job better. For a TV or an AC that already works fine, the $22 blaster is the cheaper path into automation.
+
+## FAQ
+
+<Accordion label="Do IR blasters work through walls?" group="faq">
+No. Infrared needs line of sight and reaches about 8 m, so the hub belongs in the same room as the TV or AC. Cabinets with closed doors also block the signal, which is why you test before hiding the hub.
+</Accordion>
+
+<Accordion label="Can I run either hub without internet?" group="faq">
+The hub needs a 2.4GHz Wi-Fi network for setup, and the vendor app plus Alexa need the internet day to day. Home Assistant sends codes over your local network, so learned commands keep working when the connection drops.
+</Accordion>
+
+<Accordion label="Does the Bestcon work with the BroadLink app?" group="faq">
+Yes. The B BestCon listing states Broadlink APP compatibility, and the RM4C mini appears in Home Assistant's supported device list next to the RM4 mini (checked 29 December 2026). You pair it the same way you pair the BroadLink.
+</Accordion>
+
+<Accordion label="Do I need a smart home hub to use them?" group="faq">
+No. Both hubs run on their own app with Alexa and Google Assistant, so a $21.99 purchase is the whole setup. Home Assistant adds local automations, but it is optional rather than required.
+</Accordion>
+
+<Accordion label="Why do the code library numbers differ?" group="faq">
+BroadLink's product page claims 100,000 appliance models across 7,541 brands, while the Bestcon listing claims 50,000+ devices. Treat both as marketing numbers, and learn the code from your original remote when the library misses.
+</Accordion>
+
+<Accordion label="Can one blaster control devices in several rooms?" group="faq">
+No. IR does not pass through walls, so you need one hub per room with gear to control. Two rooms cost roughly $44 with these two models, which is still cheaper than replacing the appliances.
+</Accordion>
+
+<Accordion label="Do they handle air conditioners with a display?" group="faq">
+Yes. Both list air conditioners in their supported categories, including remotes with full display panels. The RM4 Mini can also read room temperature through the optional HTS2 cable, which the Bestcon has no port for.
+</Accordion>
+
+<Accordion label="Which one should I buy for Home Assistant?" group="faq">
+The Broadlink RM4 Mini at $25.99 is the default pick, with the Bestcon RM4C mini at $21.99 as the budget alternative. Both are on the integration's supported list, checked 29 December 2026, so pick on price and on whether you want the sensor port.
+</Accordion>
